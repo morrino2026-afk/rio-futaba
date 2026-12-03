@@ -1,0 +1,684 @@
+[16:56:51.430] [INFO] unicore start
+[16:56:51.430] [INFO] driver online
+[16:56:51.668] [INFO] overlay: ready
+[16:56:51.682] [INFO] access: pid 0 -> 17632
+[16:56:51.683] [INFO] scan: target pid=17632
+[16:56:51.755] [INFO] attach: pid=17632 base=0x7FF7283E0000 size=0x1B690000
+[16:56:59.328] [INFO] overlay: game window 0x9079A
+[16:57:16.714] [INFO] safe position captured: (2540.30, 214.51, -1311.70)
+[16:59:34.729] [WARN] access: target exited
+[16:59:34.750] [WARN] attach: target process not found
+[16:59:34.750] [WARN] scan: waiting for GenshinImpact.exe
+[16:59:37.265] [WARN] attach: target process not found
+[16:59:37.265] [WARN] scan: waiting for GenshinImpact.exe
+[16:59:39.851] [WARN] attach: target process not found
+[16:59:39.851] [WARN] scan: waiting for GenshinImpact.exe
+[16:59:42.340] [WARN] attach: target process not found
+[16:59:42.340] [WARN] scan: waiting for GenshinImpact.exe
+[16:59:44.936] [WARN] attach: target process not found
+[16:59:44.936] [WARN] scan: waiting for GenshinImpact.exe
+[16:59:47.489] [WARN] attach: target process not found
+[16:59:47.489] [WARN] scan: waiting for GenshinImpact.exe
+[16:59:50.060] [WARN] attach: target process not found
+[16:59:50.060] [WARN] scan: waiting for GenshinImpact.exe
+[16:59:52.650] [WARN] attach: target process not found
+[16:59:52.650] [WARN] scan: waiting for GenshinImpact.exe
+[16:59:55.210] [WARN] attach: target process not found
+[16:59:55.210] [WARN] scan: waiting for GenshinImpact.exe
+[16:59:57.734] [WARN] attach: target process not found
+[16:59:57.734] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:00.325] [WARN] attach: target process not found
+[17:00:00.325] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:02.824] [WARN] attach: target process not found
+[17:00:02.824] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:05.425] [WARN] attach: target process not found
+[17:00:05.425] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:07.956] [WARN] attach: target process not found
+[17:00:07.958] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:10.453] [WARN] attach: target process not found
+[17:00:10.453] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:13.001] [WARN] attach: target process not found
+[17:00:13.001] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:15.558] [WARN] attach: target process not found
+[17:00:15.558] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:18.161] [WARN] attach: target process not found
+[17:00:18.161] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:20.734] [WARN] attach: target process not found
+[17:00:20.734] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:23.335] [WARN] attach: target process not found
+[17:00:23.335] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:25.940] [WARN] attach: target process not found
+[17:00:25.940] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:28.496] [WARN] attach: target process not found
+[17:00:28.496] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:31.077] [WARN] attach: target process not found
+[17:00:31.077] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:33.679] [WARN] attach: target process not found
+[17:00:33.679] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:36.286] [WARN] attach: target process not found
+[17:00:36.286] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:38.767] [WARN] attach: target process not found
+[17:00:38.767] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:41.346] [WARN] attach: target process not found
+[17:00:41.346] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:43.941] [WARN] attach: target process not found
+[17:00:43.941] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:46.569] [WARN] attach: target process not found
+[17:00:46.569] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:49.133] [WARN] attach: target process not found
+[17:00:49.133] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:51.673] [WARN] attach: target process not found
+[17:00:51.673] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:54.258] [WARN] attach: target process not found
+[17:00:54.258] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:56.856] [WARN] attach: target process not found
+[17:00:56.856] [WARN] scan: waiting for GenshinImpact.exe
+[17:00:59.437] [WARN] attach: target process not found
+[17:00:59.437] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:02.026] [WARN] attach: target process not found
+[17:01:02.026] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:04.584] [WARN] attach: target process not found
+[17:01:04.584] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:07.191] [WARN] attach: target process not found
+[17:01:07.191] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:09.754] [WARN] attach: target process not found
+[17:01:09.754] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:12.352] [WARN] attach: target process not found
+[17:01:12.352] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:14.971] [WARN] attach: target process not found
+[17:01:14.971] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:17.557] [WARN] attach: target process not found
+[17:01:17.557] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:20.140] [WARN] attach: target process not found
+[17:01:20.140] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:22.733] [WARN] attach: target process not found
+[17:01:22.735] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:25.293] [WARN] attach: target process not found
+[17:01:25.293] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:27.885] [WARN] attach: target process not found
+[17:01:27.885] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:30.449] [WARN] attach: target process not found
+[17:01:30.449] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:33.046] [WARN] attach: target process not found
+[17:01:33.046] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:35.632] [WARN] attach: target process not found
+[17:01:35.633] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:38.218] [WARN] attach: target process not found
+[17:01:38.218] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:40.770] [WARN] attach: target process not found
+[17:01:40.770] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:43.363] [WARN] attach: target process not found
+[17:01:43.363] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:45.942] [WARN] attach: target process not found
+[17:01:45.942] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:48.454] [WARN] attach: target process not found
+[17:01:48.455] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:51.010] [WARN] attach: target process not found
+[17:01:51.010] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:53.601] [WARN] attach: target process not found
+[17:01:53.601] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:56.214] [WARN] attach: target process not found
+[17:01:56.214] [WARN] scan: waiting for GenshinImpact.exe
+[17:01:58.774] [WARN] attach: target process not found
+[17:01:58.774] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:01.344] [WARN] attach: target process not found
+[17:02:01.344] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:03.929] [WARN] attach: target process not found
+[17:02:03.929] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:06.441] [WARN] attach: target process not found
+[17:02:06.441] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:09.027] [WARN] attach: target process not found
+[17:02:09.027] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:11.588] [WARN] attach: target process not found
+[17:02:11.588] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:14.166] [WARN] attach: target process not found
+[17:02:14.166] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:16.741] [WARN] attach: target process not found
+[17:02:16.741] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:19.322] [WARN] attach: target process not found
+[17:02:19.322] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:21.883] [WARN] attach: target process not found
+[17:02:21.883] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:24.500] [WARN] attach: target process not found
+[17:02:24.500] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:27.067] [WARN] attach: target process not found
+[17:02:27.067] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:29.667] [WARN] attach: target process not found
+[17:02:29.667] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:32.245] [WARN] attach: target process not found
+[17:02:32.245] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:34.822] [WARN] attach: target process not found
+[17:02:34.822] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:37.420] [WARN] attach: target process not found
+[17:02:37.420] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:40.005] [WARN] attach: target process not found
+[17:02:40.006] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:42.593] [WARN] attach: target process not found
+[17:02:42.593] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:45.188] [WARN] attach: target process not found
+[17:02:45.188] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:47.761] [WARN] attach: target process not found
+[17:02:47.761] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:50.357] [WARN] attach: target process not found
+[17:02:50.357] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:52.912] [WARN] attach: target process not found
+[17:02:52.912] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:55.491] [WARN] attach: target process not found
+[17:02:55.491] [WARN] scan: waiting for GenshinImpact.exe
+[17:02:58.081] [WARN] attach: target process not found
+[17:02:58.081] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:00.688] [WARN] attach: target process not found
+[17:03:00.688] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:03.253] [WARN] attach: target process not found
+[17:03:03.253] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:05.856] [WARN] attach: target process not found
+[17:03:05.856] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:08.474] [WARN] attach: target process not found
+[17:03:08.474] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:11.051] [WARN] attach: target process not found
+[17:03:11.051] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:13.618] [WARN] attach: target process not found
+[17:03:13.619] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:16.201] [WARN] attach: target process not found
+[17:03:16.201] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:18.808] [WARN] attach: target process not found
+[17:03:18.808] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:21.371] [WARN] attach: target process not found
+[17:03:21.371] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:23.982] [WARN] attach: target process not found
+[17:03:23.982] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:26.584] [WARN] attach: target process not found
+[17:03:26.584] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:29.174] [WARN] attach: target process not found
+[17:03:29.174] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:31.745] [WARN] attach: target process not found
+[17:03:31.746] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:34.342] [WARN] attach: target process not found
+[17:03:34.342] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:36.934] [WARN] attach: target process not found
+[17:03:36.934] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:39.449] [WARN] attach: target process not found
+[17:03:39.449] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:42.041] [WARN] attach: target process not found
+[17:03:42.041] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:44.564] [WARN] attach: target process not found
+[17:03:44.564] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:47.122] [WARN] attach: target process not found
+[17:03:47.122] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:49.640] [WARN] attach: target process not found
+[17:03:49.640] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:52.211] [WARN] attach: target process not found
+[17:03:52.211] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:54.721] [WARN] attach: target process not found
+[17:03:54.721] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:57.298] [WARN] attach: target process not found
+[17:03:57.299] [WARN] scan: waiting for GenshinImpact.exe
+[17:03:59.887] [WARN] attach: target process not found
+[17:03:59.887] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:02.479] [WARN] attach: target process not found
+[17:04:02.479] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:04.989] [WARN] attach: target process not found
+[17:04:04.989] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:07.489] [WARN] attach: target process not found
+[17:04:07.489] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:10.088] [WARN] attach: target process not found
+[17:04:10.088] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:12.661] [WARN] attach: target process not found
+[17:04:12.661] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:15.193] [WARN] attach: target process not found
+[17:04:15.193] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:17.788] [WARN] attach: target process not found
+[17:04:17.788] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:20.298] [WARN] attach: target process not found
+[17:04:20.298] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:22.850] [WARN] attach: target process not found
+[17:04:22.850] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:25.473] [WARN] attach: target process not found
+[17:04:25.473] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:28.064] [WARN] attach: target process not found
+[17:04:28.064] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:30.673] [WARN] attach: target process not found
+[17:04:30.673] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:33.277] [WARN] attach: target process not found
+[17:04:33.277] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:35.789] [WARN] attach: target process not found
+[17:04:35.789] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:38.293] [WARN] attach: target process not found
+[17:04:38.293] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:40.908] [WARN] attach: target process not found
+[17:04:40.908] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:43.458] [WARN] attach: target process not found
+[17:04:43.458] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:46.048] [WARN] attach: target process not found
+[17:04:46.048] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:48.646] [WARN] attach: target process not found
+[17:04:48.646] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:51.241] [WARN] attach: target process not found
+[17:04:51.241] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:53.823] [WARN] attach: target process not found
+[17:04:53.823] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:56.410] [WARN] attach: target process not found
+[17:04:56.410] [WARN] scan: waiting for GenshinImpact.exe
+[17:04:58.979] [WARN] attach: target process not found
+[17:04:58.979] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:01.555] [WARN] attach: target process not found
+[17:05:01.555] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:04.126] [WARN] attach: target process not found
+[17:05:04.126] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:06.714] [WARN] attach: target process not found
+[17:05:06.714] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:09.294] [WARN] attach: target process not found
+[17:05:09.294] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:11.880] [WARN] attach: target process not found
+[17:05:11.880] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:14.473] [WARN] attach: target process not found
+[17:05:14.473] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:17.056] [WARN] attach: target process not found
+[17:05:17.056] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:19.618] [WARN] attach: target process not found
+[17:05:19.618] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:22.119] [WARN] attach: target process not found
+[17:05:22.119] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:24.685] [WARN] attach: target process not found
+[17:05:24.685] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:27.274] [WARN] attach: target process not found
+[17:05:27.274] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:29.866] [WARN] attach: target process not found
+[17:05:29.866] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:32.452] [WARN] attach: target process not found
+[17:05:32.452] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:35.018] [WARN] attach: target process not found
+[17:05:35.018] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:37.610] [WARN] attach: target process not found
+[17:05:37.611] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:40.163] [WARN] attach: target process not found
+[17:05:40.163] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:42.774] [WARN] attach: target process not found
+[17:05:42.774] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:45.336] [WARN] attach: target process not found
+[17:05:45.337] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:47.939] [WARN] attach: target process not found
+[17:05:47.939] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:50.514] [WARN] attach: target process not found
+[17:05:50.514] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:53.110] [WARN] attach: target process not found
+[17:05:53.110] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:55.688] [WARN] attach: target process not found
+[17:05:55.688] [WARN] scan: waiting for GenshinImpact.exe
+[17:05:58.265] [WARN] attach: target process not found
+[17:05:58.265] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:00.841] [WARN] attach: target process not found
+[17:06:00.841] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:03.353] [WARN] attach: target process not found
+[17:06:03.353] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:05.948] [WARN] attach: target process not found
+[17:06:05.948] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:08.525] [WARN] attach: target process not found
+[17:06:08.525] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:11.113] [WARN] attach: target process not found
+[17:06:11.113] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:13.618] [WARN] attach: target process not found
+[17:06:13.618] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:16.196] [WARN] attach: target process not found
+[17:06:16.196] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:18.803] [WARN] attach: target process not found
+[17:06:18.803] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:21.378] [WARN] attach: target process not found
+[17:06:21.378] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:23.951] [WARN] attach: target process not found
+[17:06:23.952] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:26.526] [WARN] attach: target process not found
+[17:06:26.526] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:29.128] [WARN] attach: target process not found
+[17:06:29.128] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:31.695] [WARN] attach: target process not found
+[17:06:31.695] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:34.288] [WARN] attach: target process not found
+[17:06:34.288] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:36.864] [WARN] attach: target process not found
+[17:06:36.864] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:39.450] [WARN] attach: target process not found
+[17:06:39.450] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:42.026] [WARN] attach: target process not found
+[17:06:42.026] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:44.542] [WARN] attach: target process not found
+[17:06:44.542] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:47.107] [WARN] attach: target process not found
+[17:06:47.107] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:49.688] [WARN] attach: target process not found
+[17:06:49.688] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:52.304] [WARN] attach: target process not found
+[17:06:52.305] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:54.905] [WARN] attach: target process not found
+[17:06:54.905] [WARN] scan: waiting for GenshinImpact.exe
+[17:06:57.472] [WARN] attach: target process not found
+[17:06:57.472] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:00.095] [WARN] attach: target process not found
+[17:07:00.095] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:02.676] [WARN] attach: target process not found
+[17:07:02.676] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:05.272] [WARN] attach: target process not found
+[17:07:05.272] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:07.847] [WARN] attach: target process not found
+[17:07:07.847] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:10.449] [WARN] attach: target process not found
+[17:07:10.449] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:13.027] [WARN] attach: target process not found
+[17:07:13.027] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:15.612] [WARN] attach: target process not found
+[17:07:15.612] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:18.167] [WARN] attach: target process not found
+[17:07:18.167] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:20.738] [WARN] attach: target process not found
+[17:07:20.738] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:23.315] [WARN] attach: target process not found
+[17:07:23.315] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:25.909] [WARN] attach: target process not found
+[17:07:25.909] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:28.467] [WARN] attach: target process not found
+[17:07:28.467] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:31.039] [WARN] attach: target process not found
+[17:07:31.039] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:33.607] [WARN] attach: target process not found
+[17:07:33.607] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:36.205] [WARN] attach: target process not found
+[17:07:36.205] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:38.760] [WARN] attach: target process not found
+[17:07:38.760] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:41.359] [WARN] attach: target process not found
+[17:07:41.359] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:43.924] [WARN] attach: target process not found
+[17:07:43.924] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:46.518] [WARN] attach: target process not found
+[17:07:46.519] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:49.089] [WARN] attach: target process not found
+[17:07:49.089] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:51.688] [WARN] attach: target process not found
+[17:07:51.688] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:54.256] [WARN] attach: target process not found
+[17:07:54.256] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:56.856] [WARN] attach: target process not found
+[17:07:56.856] [WARN] scan: waiting for GenshinImpact.exe
+[17:07:59.439] [WARN] attach: target process not found
+[17:07:59.439] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:02.030] [WARN] attach: target process not found
+[17:08:02.030] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:04.588] [WARN] attach: target process not found
+[17:08:04.588] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:07.094] [WARN] attach: target process not found
+[17:08:07.094] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:09.673] [WARN] attach: target process not found
+[17:08:09.673] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:12.238] [WARN] attach: target process not found
+[17:08:12.238] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:14.806] [WARN] attach: target process not found
+[17:08:14.807] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:17.406] [WARN] attach: target process not found
+[17:08:17.406] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:19.966] [WARN] attach: target process not found
+[17:08:19.966] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:22.551] [WARN] attach: target process not found
+[17:08:22.551] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:25.118] [WARN] attach: target process not found
+[17:08:25.118] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:27.725] [WARN] attach: target process not found
+[17:08:27.726] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:30.313] [WARN] attach: target process not found
+[17:08:30.313] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:32.860] [WARN] attach: target process not found
+[17:08:32.860] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:35.414] [WARN] attach: target process not found
+[17:08:35.414] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:38.031] [WARN] attach: target process not found
+[17:08:38.031] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:40.609] [WARN] attach: target process not found
+[17:08:40.609] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:43.219] [WARN] attach: target process not found
+[17:08:43.220] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:45.716] [WARN] attach: target process not found
+[17:08:45.716] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:48.313] [WARN] attach: target process not found
+[17:08:48.313] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:50.908] [WARN] attach: target process not found
+[17:08:50.909] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:53.513] [WARN] attach: target process not found
+[17:08:53.513] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:56.074] [WARN] attach: target process not found
+[17:08:56.074] [WARN] scan: waiting for GenshinImpact.exe
+[17:08:58.653] [WARN] attach: target process not found
+[17:08:58.653] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:01.244] [WARN] attach: target process not found
+[17:09:01.244] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:03.817] [WARN] attach: target process not found
+[17:09:03.817] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:06.396] [WARN] attach: target process not found
+[17:09:06.396] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:08.990] [WARN] attach: target process not found
+[17:09:08.990] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:11.556] [WARN] attach: target process not found
+[17:09:11.556] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:14.159] [WARN] attach: target process not found
+[17:09:14.159] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:16.720] [WARN] attach: target process not found
+[17:09:16.720] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:19.329] [WARN] attach: target process not found
+[17:09:19.329] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:21.902] [WARN] attach: target process not found
+[17:09:21.902] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:24.495] [WARN] attach: target process not found
+[17:09:24.495] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:27.089] [WARN] attach: target process not found
+[17:09:27.089] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:29.671] [WARN] attach: target process not found
+[17:09:29.671] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:32.299] [WARN] attach: target process not found
+[17:09:32.299] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:34.857] [WARN] attach: target process not found
+[17:09:34.857] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:37.440] [WARN] attach: target process not found
+[17:09:37.441] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:40.005] [WARN] attach: target process not found
+[17:09:40.005] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:42.620] [WARN] attach: target process not found
+[17:09:42.620] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:45.218] [WARN] attach: target process not found
+[17:09:45.218] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:47.796] [WARN] attach: target process not found
+[17:09:47.796] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:50.377] [WARN] attach: target process not found
+[17:09:50.377] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:52.987] [WARN] attach: target process not found
+[17:09:52.987] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:55.561] [WARN] attach: target process not found
+[17:09:55.562] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:58.143] [WARN] attach: target process not found
+[17:09:58.143] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:00.705] [WARN] attach: target process not found
+[17:10:00.705] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:03.296] [WARN] attach: target process not found
+[17:10:03.296] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:05.882] [WARN] attach: target process not found
+[17:10:05.882] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:08.493] [WARN] attach: target process not found
+[17:10:08.493] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:11.080] [WARN] attach: target process not found
+[17:10:11.080] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:13.662] [WARN] attach: target process not found
+[17:10:13.662] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:16.243] [WARN] attach: target process not found
+[17:10:16.243] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:18.758] [WARN] attach: target process not found
+[17:10:18.758] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:21.256] [WARN] attach: target process not found
+[17:10:21.256] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:23.874] [WARN] attach: target process not found
+[17:10:23.874] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:26.433] [WARN] attach: target process not found
+[17:10:26.433] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:29.043] [WARN] attach: target process not found
+[17:10:29.043] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:31.657] [WARN] attach: target process not found
+[17:10:31.657] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:34.164] [WARN] attach: target process not found
+[17:10:34.164] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:36.754] [WARN] attach: target process not found
+[17:10:36.754] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:39.279] [WARN] attach: target process not found
+[17:10:39.279] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:41.865] [WARN] attach: target process not found
+[17:10:41.865] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:44.463] [WARN] attach: target process not found
+[17:10:44.463] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:47.063] [WARN] attach: target process not found
+[17:10:47.063] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:49.657] [WARN] attach: target process not found
+[17:10:49.657] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:52.215] [WARN] attach: target process not found
+[17:10:52.215] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:54.822] [WARN] attach: target process not found
+[17:10:54.822] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:57.398] [WARN] attach: target process not found
+[17:10:57.398] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:59.905] [WARN] attach: target process not found
+[17:10:59.905] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:02.484] [WARN] attach: target process not found
+[17:11:02.484] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:05.077] [WARN] attach: target process not found
+[17:11:05.077] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:07.651] [WARN] attach: target process not found
+[17:11:07.651] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:10.163] [WARN] attach: target process not found
+[17:11:10.163] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:12.753] [WARN] attach: target process not found
+[17:11:12.753] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:15.333] [WARN] attach: target process not found
+[17:11:15.333] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:17.924] [WARN] attach: target process not found
+[17:11:17.924] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:20.511] [WARN] attach: target process not found
+[17:11:20.511] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:23.105] [WARN] attach: target process not found
+[17:11:23.105] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:25.676] [WARN] attach: target process not found
+[17:11:25.676] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:28.236] [WARN] attach: target process not found
+[17:11:28.236] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:30.756] [WARN] attach: target process not found
+[17:11:30.756] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:33.343] [WARN] attach: target process not found
+[17:11:33.343] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:35.921] [WARN] attach: target process not found
+[17:11:35.921] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:38.474] [WARN] attach: target process not found
+[17:11:38.474] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:41.066] [WARN] attach: target process not found
+[17:11:41.066] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:43.639] [WARN] attach: target process not found
+[17:11:43.639] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:46.225] [WARN] attach: target process not found
+[17:11:46.225] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:48.814] [WARN] attach: target process not found
+[17:11:48.814] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:51.406] [WARN] attach: target process not found
+[17:11:51.406] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:53.970] [WARN] attach: target process not found
+[17:11:53.970] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:56.554] [WARN] attach: target process not found
+[17:11:56.554] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:59.150] [WARN] attach: target process not found
+[17:11:59.150] [WARN] scan: waiting for GenshinImpact.exe
+[17:12:01.757] [WARN] attach: target process not found
+[17:12:01.757] [WARN] scan: waiting for GenshinImpact.exe
+[17:12:04.342] [WARN] attach: target process not found
+[17:12:04.342] [WARN] scan: waiting for GenshinImpact.exe
+[17:12:06.913] [WARN] attach: target process not found
+[17:12:06.913] [WARN] scan: waiting for GenshinImpact.exe
+[17:12:09.490] [WARN] attach: target process not found
+[17:12:09.491] [WARN] scan: waiting for GenshinImpact.exe
+[17:12:12.095] [WARN] attach: target process not found
+[17:12:12.095] [WARN] scan: waiting for GenshinImpact.exe
+g for GenshinImpact.exe
+[17:09:42.413] [WARN] attach: target process not found
+[17:09:42.413] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:44.940] [WARN] attach: target process not found
+[17:09:44.941] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:47.540] [WARN] attach: target process not found
+[17:09:47.540] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:50.142] [WARN] attach: target process not found
+[17:09:50.142] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:52.704] [WARN] attach: target process not found
+[17:09:52.704] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:55.299] [WARN] attach: target process not found
+[17:09:55.299] [WARN] scan: waiting for GenshinImpact.exe
+[17:09:57.909] [WARN] attach: target process not found
+[17:09:57.909] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:00.478] [WARN] attach: target process not found
+[17:10:00.478] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:03.078] [WARN] attach: target process not found
+[17:10:03.078] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:05.646] [WARN] attach: target process not found
+[17:10:05.647] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:08.276] [WARN] attach: target process not found
+[17:10:08.277] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:10.753] [WARN] attach: target process not found
+[17:10:10.753] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:13.279] [WARN] attach: target process not found
+[17:10:13.279] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:15.871] [WARN] attach: target process not found
+[17:10:15.871] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:18.510] [WARN] attach: target process not found
+[17:10:18.510] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:21.004] [WARN] attach: target process not found
+[17:10:21.004] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:23.615] [WARN] attach: target process not found
+[17:10:23.615] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:26.187] [WARN] attach: target process not found
+[17:10:26.187] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:28.788] [WARN] attach: target process not found
+[17:10:28.788] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:31.380] [WARN] attach: target process not found
+[17:10:31.380] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:33.925] [WARN] attach: target process not found
+[17:10:33.925] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:36.519] [WARN] attach: target process not found
+[17:10:36.520] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:39.121] [WARN] attach: target process not found
+[17:10:39.121] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:41.704] [WARN] attach: target process not found
+[17:10:41.704] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:44.216] [WARN] attach: target process not found
+[17:10:44.216] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:46.819] [WARN] attach: target process not found
+[17:10:46.819] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:49.323] [WARN] attach: target process not found
+[17:10:49.323] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:51.894] [WARN] attach: target process not found
+[17:10:51.895] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:54.477] [WARN] attach: target process not found
+[17:10:54.477] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:57.063] [WARN] attach: target process not found
+[17:10:57.063] [WARN] scan: waiting for GenshinImpact.exe
+[17:10:59.584] [WARN] attach: target process not found
+[17:10:59.584] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:02.177] [WARN] attach: target process not found
+[17:11:02.177] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:04.784] [WARN] attach: target process not found
+[17:11:04.784] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:07.338] [WARN] attach: target process not found
+[17:11:07.338] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:09.938] [WARN] attach: target process not found
+[17:11:09.938] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:12.539] [WARN] attach: target process not found
+[17:11:12.539] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:15.119] [WARN] attach: target process not found
+[17:11:15.119] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:17.701] [WARN] attach: target process not found
+[17:11:17.701] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:20.298] [WARN] attach: target process not found
+[17:11:20.298] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:22.885] [WARN] attach: target process not found
+[17:11:22.885] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:25.459] [WARN] attach: target process not found
+[17:11:25.459] [WARN] scan: waiting for GenshinImpact.exe
+[17:11:28.025] [WARN] attach: target process not found
+[17:11:28.025] [WARN] scan: waiting for GenshinImpact.exe
