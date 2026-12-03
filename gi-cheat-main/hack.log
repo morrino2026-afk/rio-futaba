@@ -1,0 +1,8 @@
+[INFO] hack start
+[INFO] ring0 disabled by choice — user/bridge reads only
+[WARN] access: kmem.sys unavailable, falling back to OpenProcess
+[WARN] access: pid 28124 via user-mode handle
+[INFO] target pid=28124 base=0x0 size=0
+[INFO] il2cpp: no module base — scanning committed memory
+[ERR ] il2cpp: magic not found in 81537 MB
+[INFO] clean exit

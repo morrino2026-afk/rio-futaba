@@ -1,0 +1,22 @@
+{
+  "module": "GameAssembly.dll",
+
+  "// VIEW": "chain to a Unity 4x4 VP matrix (float[16], column-major); FILL for your game version",
+  "view_chain": [0x0],
+
+  "// LIST": "chain to entity-list holder; FILL for your game version",
+  "list_chain": [0x0],
+  "count_offset": 0x0,
+  "array_offset": 0x0,
+  "stride": 0x8,
+  "valid_offset": 0x0,
+  "name_offset": 0x0,
+
+  "// POS": "relative offsets from an entity to its Vec3 world position; FILL",
+  "pos_chain": [0x0],
+
+  "// LOCAL": "chain to local player Vec3 position; FILL",
+  "local_chain": [0x0],
+
+  "max_entities": 512
+}

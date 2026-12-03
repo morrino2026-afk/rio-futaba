@@ -1,0 +1,4 @@
+C:/Project/gi-cheat-main/build2/CMakeFiles/imgui.dir
+C:/Project/gi-cheat-main/build2/CMakeFiles/hack.dir
+C:/Project/gi-cheat-main/build2/CMakeFiles/edit_cache.dir
+C:/Project/gi-cheat-main/build2/CMakeFiles/rebuild_cache.dir

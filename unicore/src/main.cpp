@@ -1,0 +1,138 @@
+// main.cpp — entry point, log, target scan thread and overlay loop.
+#include "unicore.h"
+#include <cstdarg>
+
+namespace Log {
+    static FILE* fp = nullptr;
+    static std::mutex mtx;
+
+    static std::string log_path(const char* name) {
+        std::wstring dir = ExeDir();
+        std::string s(dir.begin(), dir.end());
+        s += "\\";
+        s += name ? name : "unicore.log";
+        return s;
+    }
+
+    void init(const char* path) {
+        std::lock_guard<std::mutex> lk(mtx);
+        if (fp) fclose(fp);
+        fp = fopen(log_path(path).c_str(), "w");
+    }
+
+    static void write(const char* tag, const char* fmt, va_list ap) {
+        std::lock_guard<std::mutex> lk(mtx);
+        if (!fp) return;
+        SYSTEMTIME st{};
+        GetLocalTime(&st);
+        fprintf(fp, "[%02u:%02u:%02u.%03u] [%s] ", st.wHour, st.wMinute,
+                st.wSecond, st.wMilliseconds, tag);
+        vfprintf(fp, fmt, ap);
+        fputc('\n', fp);
+        fflush(fp);
+    }
+
+    void info(const char* fmt, ...) {
+        va_list ap; va_start(ap, fmt); write("INFO", fmt, ap); va_end(ap);
+    }
+    void warn(const char* fmt, ...) {
+        va_list ap; va_start(ap, fmt); write("WARN", fmt, ap); va_end(ap);
+    }
+    void err(const char* fmt, ...) {
+        va_list ap; va_start(ap, fmt); write("ERR ", fmt, ap); va_end(ap);
+    }
+}
+
+namespace {
+    std::atomic<bool> g_run{ true };
+
+    u64 now_ms() {
+        using namespace std::chrono;
+        return duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count();
+    }
+
+    void scan_loop() {
+        u64 lastProbe = 0;
+        u64 lastAttach = 0;
+        DWORD lastPid = 0;
+
+        while (g_run.load(std::memory_order_relaxed)) {
+            u64 now = now_ms();
+
+            // Re-read the process table occasionally so a game restart does not
+            // leave us talking to a stale PID.
+            if (now - lastProbe > 1000) {
+                lastProbe = now;
+                Access::Open();
+                DWORD pid = Access::Pid();
+                if (pid && pid != lastPid) {
+                    lastPid = pid;
+                    g_game.moduleBase = 0;
+                    g_game.moduleSize = 0;
+                    g_game.statics = 0;
+                    g_game.em = 0;
+                    g_game.localPlayer = 0;
+                    g_game.inWorld = false;
+                    g_game.matrixLayout = 0;
+                    Log::info("scan: target pid=%lu", pid);
+                    if (Game::Attach()) {
+                        Game::Refresh(true);
+                    } else {
+                        Log::warn("scan: attach failed for pid=%lu", pid);
+                    }
+                }
+            }
+
+            if (Access::Ready()) {
+                Game::Refresh(true);
+            } else if (now - lastAttach > 2500) {
+                lastAttach = now;
+                if (Game::Attach()) {
+                    Game::Refresh(true);
+                } else {
+                    Log::warn("scan: waiting for %s", TARGET_EXE);
+                }
+            }
+
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        }
+    }
+}
+
+int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
+    SetProcessDPIAware();
+    Log::init("unicore.log");
+    Log::info("unicore start");
+
+    std::wstring dir = ExeDir();
+    SetCurrentDirectoryW(dir.c_str());
+
+    if (!Drv::EnsureLoaded()) {
+        Log::warn("driver unavailable at startup; will retry in scan thread");
+    } else {
+        Log::info("driver online");
+    }
+
+    if (!Overlay::Init(inst)) {
+        MessageBoxW(nullptr, L"Could not create the overlay window.\n"
+                             L"See unicore.log for details.",
+                    L"UNICORE", MB_ICONERROR | MB_OK);
+        return 1;
+    }
+
+    std::thread scan(scan_loop);
+
+    while (g_run.load(std::memory_order_relaxed) && Overlay::Alive()) {
+        if (!Overlay::Frame()) break;
+        Sleep(1);
+    }
+
+    g_run = false;
+    if (scan.joinable()) scan.join();
+
+    Overlay::Shutdown();
+    Access::Close();
+    Drv::Close();
+    Log::info("unicore exit");
+    return 0;
+}

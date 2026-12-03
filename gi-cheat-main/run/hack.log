@@ -1,0 +1,17 @@
+[INFO] hack start
+[INFO] drv: kmem.sys online
+[INFO] drv: kmem.sys online, ring0 reads enabled
+[WARN] access: pid 15400 via kmem.sys — GameAssembly.dll not mapped yet
+[INFO] access: backend=ring0/kmem.sys
+[INFO] module: GenshinImpact.exe @ 0x7FF656330000 (438 MB)
+[INFO] module: UnityPlayer.dll not found
+[INFO] module: mhypbase.dll @ 0x7FFD5DC90000 (26 MB)
+[INFO] module: GameAssembly.dll not found
+[INFO] target pid=15400 base=0x7FF656330000 size=459866112
+[INFO] il2cpp: scanning 0x1B690000 bytes at 0x7FF656330000
+[ERR ] il2cpp: metadata not found in module
+[INFO] il2cpp: no module base — scanning committed memory
+[INFO] il2cpp: 13067 regions, 82987 MB mapped/private, 5436 MB read — no blob yet, sweeping images
+[ERR ] il2cpp: magic not found in 6248 MB
+[WARN] overlay: WM_DESTROY
+[INFO] clean exit
