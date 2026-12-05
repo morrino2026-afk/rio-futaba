@@ -28,13 +28,21 @@ enter the world.
 
 ## Controls
 
-- `Insert` / `Num+` / `F1` — show / hide menu (hidden menu is click-through)
-- `F2` — toggle ESP
-- `F6` — teleport to nearest selected entity type
-- `F7` — teleport to the XYZ entered in the Player tab
-- `F8` — teleport 12 m forward
-- `F9` — return to the safe position captured on attach
-- `F12` — dump the entity list to `entities.txt`
+- `F1` — show / hide the menu (only while the game is on screen)
+- `F12` — exit the cheat completely
+- All other hotkeys are disabled; use the menu buttons instead (teleport,
+  dump entities, etc.).
+
+The **EN / VI** button in the top-left corner of the menu switches the whole UI
+between English and Vietnamese.
+
+## Game-gated overlay
+
+The overlay is only shown while `GenshinImpact.exe` exists, is not minimized,
+and its window overlaps the primary monitor. If the game exits, the menu is
+closed and the overlay hides. Clicking the menu never steals focus from the
+game (`WS_EX_NOACTIVATE`, no `SetForegroundWindow`), so Genshin cannot drop out
+to the desktop when you click a checkbox or button.
 
 ## What is working
 

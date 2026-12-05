@@ -21,6 +21,7 @@ namespace {
     bool                    g_alive = true;
     bool                    g_clickThrough = false;
     bool                    g_visible = true;
+    bool                    g_overlayActive = false;
     bool                    g_prevMenu = true;
     bool                    g_requestExit = false;
     u64                     g_lastFit = 0;
@@ -53,14 +54,12 @@ namespace {
         return hit;
     }
 
+    void set_visible(bool show);
+
     void toggle_menu() {
+        // Never steal focus: Genshin leaves the screen when it loses foreground.
         g_feat.menu_open = !g_feat.menu_open;
-        if (g_feat.menu_open) {
-            SetForegroundWindow(g_hwnd);
-            SetFocus(g_hwnd);
-        } else if (g_gameHwnd && IsWindow(g_gameHwnd)) {
-            SetForegroundWindow(g_gameHwnd);
-        }
+        if (g_feat.menu_open) set_visible(true);
     }
 
     struct FindWindowCtx {
@@ -88,9 +87,12 @@ namespace {
     }
 
     HWND game_window() {
-        if (g_gameHwnd && IsWindow(g_gameHwnd)) return g_gameHwnd;
         DWORD pid = Access::Pid();
-        if (!pid) return nullptr;
+        if (!pid) {
+            g_gameHwnd = nullptr;
+            return nullptr;
+        }
+        if (g_gameHwnd && IsWindow(g_gameHwnd) && pid == g_gamePid) return g_gameHwnd;
         FindWindowCtx ctx{ pid, nullptr, 0 };
         EnumWindows(find_window_proc, reinterpret_cast<LPARAM>(&ctx));
         g_gameHwnd = ctx.best;
@@ -116,22 +118,50 @@ namespace {
 
     void fit_window() {
         HWND gw = game_window();
+
+        // The cheat only exists while the game is actually on the main screen.
+        // No process / minimized / off-screen window => hide everything.
+        if (!gw || !IsWindow(gw) || IsIconic(gw)) {
+            g_overlayActive = false;
+            // Only a real process exit closes the menu. A transient window
+            // change during scene loads must not kill an open menu.
+            if (g_gamePid && !Access::Pid() && g_feat.menu_open) {
+                g_feat.menu_open = false;
+                Log::info("game exited: menu closed");
+            }
+            set_visible(false);
+            return;
+        }
+
         RECT rc{};
-        if (gw) {
-            POINT tl{ 0, 0 };
-            if (!GetClientRect(gw, &rc) || rc.right <= 0 || rc.bottom <= 0) return;
-            ClientToScreen(gw, &tl);
-            g_x = tl.x;
-            g_y = tl.y;
-        } else {
-            rc = { 0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN) };
-            g_x = 0;
-            g_y = 0;
+        POINT tl{ 0, 0 };
+        if (!GetClientRect(gw, &rc) || rc.right <= 0 || rc.bottom <= 0) {
+            g_overlayActive = false;
+            set_visible(false);
+            return;
+        }
+        ClientToScreen(gw, &tl);
+        g_x = tl.x;
+        g_y = tl.y;
+
+        // "không nằm ngoài màn hình chính" — require the game window to overlap
+        // the primary monitor, otherwise hide the overlay entirely.
+        RECT screen{ 0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN) };
+        RECT gameScreen{ tl.x, tl.y, tl.x + rc.right, tl.y + rc.bottom };
+        RECT overlap{};
+        if (!IntersectRect(&overlap, &gameScreen, &screen) || IsRectEmpty(&overlap)) {
+            g_overlayActive = false;
+            set_visible(false);
+            return;
         }
 
         int w = rc.right - rc.left;
         int h = rc.bottom - rc.top;
-        if (w < 64 || h < 64) return;
+        if (w < 64 || h < 64) {
+            g_overlayActive = false;
+            set_visible(false);
+            return;
+        }
 
         if (w != g_width || h != g_height) {
             if (g_rtv) { g_rtv->Release(); g_rtv = nullptr; }
@@ -161,7 +191,8 @@ namespace {
             fg = (active == gw) || (active == g_hwnd);
             if (!fg && GetAncestor(active, GA_ROOT) == gw) fg = true;
         }
-        set_visible(g_feat.menu_open || fg || !gw);
+        g_overlayActive = true;
+        set_visible(g_feat.menu_open || fg);
     }
 
     void apply_style() {
@@ -234,6 +265,10 @@ namespace {
         return DefWindowProcW(h, msg, wp, lp);
     }
 
+    const char* T(const char* vi, const char* en) {
+        return g_feat.language ? en : vi;
+    }
+
     void section(const char* label) {
         ImGui::Spacing();
         ImGui::TextColored(kAccent, "%s", label);
@@ -268,39 +303,49 @@ namespace {
             }
         }
 
-        ImGui::SetNextWindowSize(ImVec2(640, 620), ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowSize(ImVec2(660, 640), ImGuiCond_FirstUseEver);
         ImGui::SetNextWindowPos(ImVec2(70, 70), ImGuiCond_FirstUseEver);
         ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.055f, 0.065f, 0.080f, 0.98f));
         ImGui::Begin("UNICORE  |  Genshin Impact 7.2", &g_feat.menu_open,
                      ImGuiWindowFlags_NoCollapse);
         ImGui::PopStyleColor();
 
+        // Language toggle in the top-left corner of the menu.
+        if (ImGui::Button(g_feat.language ? "VI" : "EN", ImVec2(44, 22)))
+            g_feat.language = !g_feat.language;
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip(T("Chuyển sang tiếng Việt", "Switch to English"));
+        ImGui::SameLine();
+
         // header
         ImGui::PushStyleColor(ImGuiCol_Text, kAccent);
         ImGui::Text("UNICORE");
         ImGui::PopStyleColor();
         ImGui::SameLine();
-        ImGui::TextDisabled("ngoài / external // ring0 // 7.2");
+        ImGui::TextDisabled("%s", T("ngoài / external // ring0 // 7.2", "external // ring0 // 7.2"));
         ImGui::SameLine();
         ImGui::TextColored(g_game.inWorld ? kGood : kMuted, "%s",
-                           g_game.inWorld ? "TRONG THẾ GIỚI" : "ĐANG CHỜ");
+                           T(g_game.inWorld ? "TRONG THẾ GIỚI" : "ĐANG CHỜ",
+                             g_game.inWorld ? "IN WORLD" : "WAITING"));
 
         ImGui::Spacing();
-        badge("ring0", Drv::Ready());
-        ImGui::SameLine(150);
-        badge("quản lý / manager", g_game.em != 0);
-        ImGui::SameLine(360);
-        badge("nhân vật / local", g_game.localPlayer != 0);
-        ImGui::SameLine(560);
-        ImGui::TextColored(kMuted, "%d thực thể", (int)ents.size());
+        badge(T("ring0 / kernel", "ring0 / kernel"), Drv::Ready());
+        ImGui::SameLine(160);
+        badge(T("quản lý / manager", "entity manager"), g_game.em != 0);
+        ImGui::SameLine(380);
+        badge(T("nhân vật / local", "local player"), g_game.localPlayer != 0);
+        ImGui::SameLine(550);
+        ImGui::TextColored(kMuted, T("%d thực thể", "%d entities"), (int)ents.size());
 
         if (g_game.inWorld) {
-            ImGui::TextDisabled("máy ảnh  %.1f, %.1f, %.1f    id %u    M %.1f  R %d  H %d  V %d",
+            ImGui::TextDisabled(T("máy ảnh %.1f, %.1f, %.1f    id %u    M %.1f  R %d  H %d  V %d",
+                                  "camera  %.1f, %.1f, %.1f    id %u    M %.1f  C %d  G %d  E %d"),
                                 g_game.cameraPos.x, g_game.cameraPos.y, g_game.cameraPos.z,
                                 g_game.localId, g_game.localPlayer ? Game::LocalPos().x : 0.f,
                                 monsters, chests, drops);
-            ImGui::TextDisabled("ma trận %s    mô-đun 0x%llX    em 0x%llX",
-                                g_game.colMajor ? "cột / column" : "hàng / row",
+            ImGui::TextDisabled(T("ma trận %s    mô-đun 0x%llX    em 0x%llX",
+                                  "matrix  %s    module 0x%llX    em 0x%llX"),
+                                g_game.colMajor ? T("cột", "column") : T("hàng", "row"),
                                 (unsigned long long)g_game.moduleBase,
                                 (unsigned long long)g_game.em);
         }
@@ -310,77 +355,79 @@ namespace {
 
         ImGui::Separator();
         if (ImGui::BeginTabBar("tabs")) {
-            if (ImGui::BeginTabItem("Hiển thị / Visuals")) {
-                section("ESP / Hiển thị");
-                ImGui::Checkbox("Bật ESP / Enable", &g_feat.esp);
+            if (ImGui::BeginTabItem(T("Hiển thị / Visuals", "Visuals"))) {
+                section(T("ESP / Hiển thị", "ESP / Visuals"));
+                ImGui::Checkbox(T("Bật ESP", "Enable ESP"), &g_feat.esp);
                 ImGui::SameLine();
-                ImGui::Checkbox("Hộp / Boxes", &g_feat.esp_boxes);
+                ImGui::Checkbox(T("Hộp", "Boxes"), &g_feat.esp_boxes);
                 ImGui::SameLine();
-                ImGui::Checkbox("Nhãn / Labels", &g_feat.esp_labels);
+                ImGui::Checkbox(T("Nhãn", "Labels"), &g_feat.esp_labels);
                 ImGui::SameLine();
-                ImGui::Checkbox("Đường ngắm / Lines", &g_feat.esp_lines);
+                ImGui::Checkbox(T("Đường ngắm", "Snaplines"), &g_feat.esp_lines);
 
-                ImGui::Checkbox("Hiện người chơi / Show local", &g_feat.esp_local);
-                ImGui::SliderFloat("Khoảng cách / Distance", &g_feat.esp_max_dist, 10.f, 1500.f, "%.0f m");
+                ImGui::Checkbox(T("Hiện người chơi", "Show local player"), &g_feat.esp_local);
+                ImGui::SliderFloat(T("Khoảng cách", "Render distance"), &g_feat.esp_max_dist, 10.f, 1500.f, "%.0f m");
 
-                section("Bộ lọc ESP / ESP filters");
-                ImGui::Checkbox("Quái", &g_feat.esp_monster);
+                section(T("Bộ lọc ESP", "ESP filters"));
+                ImGui::Checkbox(T("Quái / Monster", "Monster"), &g_feat.esp_monster);
                 ImGui::SameLine();
-                ImGui::Checkbox("Rương", &g_feat.esp_chest);
+                ImGui::Checkbox(T("Rương / Chest", "Chest"), &g_feat.esp_chest);
                 ImGui::SameLine();
-                ImGui::Checkbox("Mắt (Oculi)", &g_feat.esp_oculi);
+                ImGui::Checkbox(T("Mắt / Oculi", "Oculus"), &g_feat.esp_oculi);
                 ImGui::SameLine();
-                ImGui::Checkbox("Hoa / Gather", &g_feat.esp_flower);
+                ImGui::Checkbox(T("Hoa / Gather", "Flower / Gather"), &g_feat.esp_flower);
 
-                ImGui::Checkbox("Đồ rơi", &g_feat.esp_drop);
+                ImGui::Checkbox(T("Đồ rơi", "Drop item"), &g_feat.esp_drop);
                 ImGui::SameLine();
-                ImGui::Checkbox("Thiết bị", &g_feat.esp_gadget);
+                ImGui::Checkbox(T("Thiết bị", "Gadget"), &g_feat.esp_gadget);
                 ImGui::SameLine();
-                ImGui::Checkbox("NPC", &g_feat.esp_npc);
+                ImGui::Checkbox(T("NPC", "NPC"), &g_feat.esp_npc);
                 ImGui::SameLine();
-                ImGui::Checkbox("Thú", &g_feat.esp_animal);
+                ImGui::Checkbox(T("Thú", "Animal"), &g_feat.esp_animal);
 
-                ImGui::Checkbox("Tượng", &g_feat.esp_statue);
+                ImGui::Checkbox(T("Tượng / Statue", "Statue"), &g_feat.esp_statue);
                 ImGui::SameLine();
-                ImGui::Checkbox("Điểm nhìn", &g_feat.esp_view);
+                ImGui::Checkbox(T("Điểm nhìn", "Viewpoint"), &g_feat.esp_view);
                 ImGui::SameLine();
-                ImGui::Checkbox("Cây", &g_feat.esp_tree);
+                ImGui::Checkbox(T("Cây", "Tree"), &g_feat.esp_tree);
                 ImGui::SameLine();
-                ImGui::Checkbox("Nhiệm vụ", &g_feat.esp_quest);
+                ImGui::Checkbox(T("Nhiệm vụ", "Quest"), &g_feat.esp_quest);
 
-                ImGui::Checkbox("Khác / Other", &g_feat.esp_other);
+                ImGui::Checkbox(T("Khác / Other", "Other"), &g_feat.esp_other);
 
-                section("Xem trước / Preview");
-                ImGui::TextColored(ImVec4(1.0f, 0.35f, 0.35f, 1.0f), "Quái / Monster");
+                section(T("Xem trước", "Preview"));
+                ImGui::TextColored(ImVec4(1.0f, 0.35f, 0.35f, 1.0f), T("Quái / Monster", "Monster"));
                 ImGui::SameLine(160);
-                ImGui::TextColored(ImVec4(1.0f, 0.80f, 0.25f, 1.0f), "Rương / Chest");
+                ImGui::TextColored(ImVec4(1.0f, 0.80f, 0.25f, 1.0f), T("Rương / Chest", "Chest"));
                 ImGui::SameLine(350);
-                ImGui::TextColored(ImVec4(0.70f, 0.55f, 1.00f, 1.0f), "Mắt / Oculus");
+                ImGui::TextColored(ImVec4(0.70f, 0.55f, 1.00f, 1.0f), T("Mắt / Oculus", "Oculus"));
                 ImGui::SameLine(510);
-                ImGui::TextColored(ImVec4(0.60f, 1.00f, 0.50f, 1.0f), "Thu hoạch");
+                ImGui::TextColored(ImVec4(0.60f, 1.00f, 0.50f, 1.0f), T("Thu hoạch", "Gather"));
                 ImGui::EndTabItem();
             }
 
-            if (ImGui::BeginTabItem("Nhân vật / Player")) {
-                section("Di chuyển / Movement");
-                ImGui::Checkbox("Tốc độ / Speed", &g_feat.speed);
+            if (ImGui::BeginTabItem(T("Nhân vật / Player", "Player"))) {
+                section(T("Di chuyển", "Movement"));
+                ImGui::Checkbox(T("Tốc độ / Speed", "Speed multiplier"), &g_feat.speed);
                 ImGui::SameLine(230);
                 ImGui::SetNextItemWidth(180);
                 ImGui::SliderFloat("##speed", &g_feat.speed_mul, 1.1f, 10.f, "x%.1f");
 
-                ImGui::Checkbox("Bay / Fly", &g_feat.fly);
+                ImGui::Checkbox(T("Bay / Fly", "Fly / free move"), &g_feat.fly);
                 ImGui::SameLine(230);
                 ImGui::SetNextItemWidth(180);
                 ImGui::SliderFloat("##fly", &g_feat.fly_speed, 1.f, 50.f, "%.0f m/s");
 
-                ImGui::Checkbox("Xuyên tường / Noclip", &g_feat.noclip);
-                ImGui::TextDisabled("Ghi vị trí cache; có thể bị đẩy lại / position writes, may rubber-band.");
+                ImGui::Checkbox(T("Xuyên tường / Noclip", "Noclip"), &g_feat.noclip);
+                ImGui::TextDisabled("%s", T("Ghi vị trí cache; có thể bị đẩy lại.",
+                                            "Position writes; may rubber-band."));
 
                 if (g_feat.fly || g_feat.noclip) {
-                    ImGui::TextDisabled("WASD di chuyển, Space / Ctrl lên / xuống.");
+                    ImGui::TextDisabled("%s", T("WASD di chuyển, Space / Ctrl lên / xuống.",
+                                                "WASD to move, Space / Ctrl for up / down."));
                 }
 
-                section("Dịch chuyển / Teleport");
+                section(T("Dịch chuyển", "Teleport"));
                 float coords[3] = { g_feat.tp_x, g_feat.tp_y, g_feat.tp_z };
                 ImGui::SetNextItemWidth(110);
                 if (ImGui::InputFloat("X", &coords[0], 0.f, 0.f, "%.2f")) g_feat.tp_x = coords[0];
@@ -391,117 +438,124 @@ namespace {
                 ImGui::SetNextItemWidth(110);
                 if (ImGui::InputFloat("Z", &coords[2], 0.f, 0.f, "%.2f")) g_feat.tp_z = coords[2];
 
-                if (ImGui::Button("Đến tọa độ / Coords")) {
+                if (ImGui::Button(T("Đến tọa độ", "Teleport to coords"))) {
                     g_feat.tp_to_coords = true;
-                    toast("Đã xếp dịch chuyển / Teleport queued");
+                    toast(T("Đã xếp dịch chuyển", "Teleport queued"));
                 }
                 ImGui::SameLine();
-                if (ImGui::Button("Vị trí hiện tại")) {
+                if (ImGui::Button(T("Vị trí hiện tại", "Use current position"))) {
                     Vec3 p = Game::LocalPos();
                     g_feat.tp_x = p.x;
                     g_feat.tp_y = p.y;
                     g_feat.tp_z = p.z;
                 }
-                if (ImGui::Button("12m về trước")) g_feat.teleport_cursor = true;
+                if (ImGui::Button(T("12m về trước", "12 m forward"))) g_feat.teleport_cursor = true;
                 ImGui::SameLine();
-                if (ImGui::Button("Vị trí an toàn / Safe")) g_feat.tp_safe = true;
+                if (ImGui::Button(T("Vị trí an toàn", "Safe position"))) g_feat.tp_safe = true;
 
                 if (g_feat.damage) {
-                    section("Chiến đấu / Combat");
-                    ImGui::TextDisabled("Nhân sát chưa được nối / Damage multiplier is not wired.");
+                    section(T("Chiến đấu", "Combat"));
+                    ImGui::TextDisabled("%s", T("Nhân sát chưa được nối.",
+                                                "Damage multiplier is not wired."));
                 }
                 ImGui::EndTabItem();
             }
 
-            if (ImGui::BeginTabItem("Thế giới / World")) {
-                section("Dịch đến gần nhất / Teleport nearest");
-                mask_checkbox("Quái / Monster", ET_Monster);
-                mask_checkbox("Rương / Chest", ET_Chest, true);
-                mask_checkbox("Thiết bị / Gadget", ET_Gadget, true);
-                mask_checkbox("Mắt / Oculus", ET_ElemCrystal);
-                mask_checkbox("Thu hoạch / Gather", ET_GatherObject, true);
-                mask_checkbox("Vật phẩm / Drop", ET_DropItem, true);
+            if (ImGui::BeginTabItem(T("Thế giới / World", "World"))) {
+                section(T("Dịch đến gần nhất", "Teleport to nearest"));
+                mask_checkbox(T("Quái / Monster", "Monster"), ET_Monster);
+                mask_checkbox(T("Rương / Chest", "Chest"), ET_Chest, true);
+                mask_checkbox(T("Thiết bị / Gadget", "Gadget"), ET_Gadget, true);
+                mask_checkbox(T("Mắt / Oculus", "Oculus"), ET_ElemCrystal);
+                mask_checkbox(T("Thu hoạch / Gather", "Gather"), ET_GatherObject, true);
+                mask_checkbox(T("Vật phẩm / Drop", "Drop"), ET_DropItem, true);
 
                 ImGui::SetNextItemWidth(260);
-                ImGui::SliderFloat("Phạm vi / Max distance", &g_feat.teleport_max_dist, 5.f, 1000.f, "%.0f m");
-                if (ImGui::Button("Dịch đến gần nhất", ImVec2(260, 30))) {
+                ImGui::SliderFloat(T("Phạm vi / Max distance", "Max distance"), &g_feat.teleport_max_dist, 5.f, 1000.f, "%.0f m");
+                if (ImGui::Button(T("Dịch đến gần nhất", "Teleport to nearest"), ImVec2(260, 30))) {
                     g_feat.teleport_nearest = true;
                 }
                 ImGui::SameLine();
-                if (ImGui::Button("Xuất danh sách / Dump", ImVec2(180, 30))) {
+                if (ImGui::Button(T("Xuất danh sách", "Dump entities"), ImVec2(180, 30))) {
                     Game::DumpEntities("entities.txt");
-                    toast("Đã ghi entities.txt / Entity list written");
+                    toast(T("Đã ghi entities.txt", "Entity list written"));
                 }
 
-                section("Tự nhặt / Auto loot");
-                ImGui::Checkbox("Bật tự nhặt / Auto collect", &g_feat.auto_loot);
+                section(T("Tự nhặt", "Auto loot"));
+                ImGui::Checkbox(T("Bật tự nhặt", "Enable auto loot"), &g_feat.auto_loot);
                 ImGui::SetNextItemWidth(260);
-                ImGui::SliderFloat("Bán kính / Radius", &g_feat.loot_radius, 2.f, 60.f, "%.0f m");
+                ImGui::SliderFloat(T("Bán kính / Radius", "Radius"), &g_feat.loot_radius, 2.f, 60.f, "%.0f m");
                 ImGui::SameLine();
                 ImGui::SetNextItemWidth(160);
-                ImGui::SliderInt("Độ trễ / Delay", reinterpret_cast<int*>(&g_feat.loot_delay_ms), 50, 2000, "%d ms");
+                ImGui::SliderInt(T("Độ trễ / Delay", "Delay"), reinterpret_cast<int*>(&g_feat.loot_delay_ms), 50, 2000, "%d ms");
 
-                ImGui::TextColored(kMuted, "Hút đồ về phía người chơi / Vacuums loot to player:");
-                ImGui::Checkbox("Đồ rơi", &g_feat.loot_drop);
+                ImGui::TextColored(kMuted, "%s", T("Hút đồ về phía người chơi:", "Vacuums loot to player:"));
+                ImGui::Checkbox(T("Đồ rơi", "Drops"), &g_feat.loot_drop);
                 ImGui::SameLine();
-                ImGui::Checkbox("Hoa / Gather", &g_feat.loot_flower);
+                ImGui::Checkbox(T("Hoa / Gather", "Flowers"), &g_feat.loot_flower);
                 ImGui::SameLine();
-                ImGui::Checkbox("Mắt / Oculus", &g_feat.loot_oculi);
-                ImGui::Checkbox("Thú / Animal", &g_feat.loot_animal);
+                ImGui::Checkbox(T("Mắt / Oculus", "Oculi"), &g_feat.loot_oculi);
+                ImGui::Checkbox(T("Thú / Animal", "Animals"), &g_feat.loot_animal);
                 ImGui::SameLine();
-                ImGui::Checkbox("Rương / Chest", &g_feat.loot_chest);
-                ImGui::TextDisabled("Không dịch người chơi, không giật lại / No player teleport, no rubber-band.");
+                ImGui::Checkbox(T("Rương / Chest", "Chests"), &g_feat.loot_chest);
+                ImGui::TextDisabled("%s", T("Không dịch người chơi, không giật lại.",
+                                            "No player teleport, no rubber-band."));
 
-                section("Gần đây theo loại / Nearby by type");
-                ImGui::Text("Quái %d    Rương %d    Thiết bị %d    Vật phẩm %d",
+                section(T("Gần đây theo loại", "Nearby by type"));
+                ImGui::Text(T("Quái %d    Rương %d    Thiết bị %d    Vật phẩm %d",
+                              "Monsters %d    Chests %d    Gadgets %d    Drops %d"),
                             monsters, chests, gadgets, drops);
                 ImGui::EndTabItem();
             }
 
-            if (ImGui::BeginTabItem("Hệ thống / System")) {
-                section("Chẩn đoán / Diagnostics");
-                ImGui::Text("trình điều khiển / driver   %s", Drv::Ready() ? "online" : "offline");
-                ImGui::Text("pid mục tiêu / target      %lu", Access::Pid());
-                ImGui::Text("mô-đun / module            0x%llX  size 0x%llX",
+            if (ImGui::BeginTabItem(T("Hệ thống / System", "System"))) {
+                section(T("Chẩn đoán", "Diagnostics"));
+                ImGui::Text("%s   %s", T("trình điều khiển / driver", "driver"), Drv::Ready() ? "online" : "offline");
+                ImGui::Text("%s      %lu", T("pid mục tiêu / target", "target pid"), Access::Pid());
+                ImGui::Text("%s            0x%llX  size 0x%llX", T("mô-đun / module", "module"),
                             (unsigned long long)g_game.moduleBase,
                             (unsigned long long)g_game.moduleSize);
                 ImGui::Text("statics                    0x%llX", (unsigned long long)g_game.statics);
-                ImGui::Text("quản lý / manager          0x%llX", (unsigned long long)g_game.em);
-                ImGui::Text("nhân vật / local           0x%llX  id %u",
+                ImGui::Text("%s          0x%llX", T("quản lý / manager", "manager"), (unsigned long long)g_game.em);
+                ImGui::Text("%s           0x%llX  id %u", T("nhân vật / local", "local"),
                             (unsigned long long)g_game.localPlayer, g_game.localId);
-                ImGui::Text("máy ảnh / camera           (%.2f, %.2f, %.2f)",
+                ImGui::Text("%s           (%.2f, %.2f, %.2f)", T("máy ảnh / camera", "camera"),
                             g_game.cameraPos.x, g_game.cameraPos.y, g_game.cameraPos.z);
-                ImGui::Text("góc / euler                (%.2f, %.2f, %.2f)",
+                ImGui::Text("%s                (%.2f, %.2f, %.2f)", T("góc / euler", "euler"),
                             g_game.cameraEuler.x, g_game.cameraEuler.y, g_game.cameraEuler.z);
 
-                section("Ma trận / Matrix");
-                const char* layouts[] = { "Tự động / Auto", "Cột / Column", "Hàng / Row" };
+                section(T("Ma trận", "Matrix"));
+                const char* layouts[] = {
+                    T("Tự động", "Auto"), T("Cột", "Column-major"), T("Hàng", "Row-major")
+                };
                 ImGui::SetNextItemWidth(220);
-                ImGui::Combo("Bố cục / Layout", &g_game.matrixLayout, layouts, 3);
-                ImGui::TextDisabled("Ma trận VP: %s", g_game.matrixValid ? "hợp lệ / valid" : "dự phòng máy ảnh / fallback");
+                ImGui::Combo(T("Bố cục / Layout", "Layout"), &g_game.matrixLayout, layouts, 3);
+                ImGui::TextDisabled("%s: %s", T("Ma trận VP", "VP matrix"),
+                                    g_game.matrixValid ? T("hợp lệ", "valid") : T("dự phòng máy ảnh", "camera fallback"));
                 ImGui::SetNextItemWidth(220);
-                ImGui::SliderFloat("FOV dự phòng / Fallback", &g_game.fovY, 20.f, 100.f, "%.0f deg");
-                if (ImGui::Button("Làm mới / Refresh")) Game::Refresh(true);
+                ImGui::SliderFloat(T("FOV dự phòng", "Fallback FOV"), &g_game.fovY, 20.f, 100.f, "%.0f deg");
+                if (ImGui::Button(T("Làm mới", "Refresh"))) Game::Refresh(true);
                 ImGui::SameLine();
-                if (ImGui::Button("Gắn lại / Re-attach")) {
+                if (ImGui::Button(T("Gắn lại", "Re-attach"))) {
                     g_game.moduleBase = 0;
                     Game::Attach();
                     Game::Refresh(true);
                 }
 
-                section("Phiên / Session");
-                if (ImGui::Button("Thoát / Exit", ImVec2(140, 30))) {
+                section(T("Phiên", "Session"));
+                if (ImGui::Button(T("Thoát", "Exit"), ImVec2(140, 30))) {
                     g_requestExit = true;
                 }
                 ImGui::SameLine();
-                ImGui::TextDisabled("F1 đóng/mở menu.");
+                ImGui::TextDisabled("%s", T("F12 thoát hẳn cheat.", "F12 exits the cheat."));
                 ImGui::EndTabItem();
             }
             ImGui::EndTabBar();
         }
 
         ImGui::Separator();
-        ImGui::TextDisabled("Ins / Num+ / F1 mở menu  F2 ESP  F6 gần nhất  F7 tọa độ  F8 tới trước  F9 an toàn  F12 xuất");
+        ImGui::TextDisabled("%s", T("F1 mở/tắt menu   F12 thoát cheat",
+                                    "F1 show/hide menu   F12 exit cheat"));
         ImGui::End();
     }
 }
@@ -523,7 +577,7 @@ bool Overlay::Init(HINSTANCE inst) {
     int sw = GetSystemMetrics(SM_CXSCREEN);
     int sh = GetSystemMetrics(SM_CYSCREEN);
     g_hwnd = CreateWindowExW(
-        WS_EX_TOPMOST | WS_EX_LAYERED | WS_EX_TOOLWINDOW,
+        WS_EX_TOPMOST | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
         wc.lpszClassName, L"UNICORE",
         WS_POPUP, 0, 0, sw, sh,
         nullptr, nullptr, inst, nullptr);
@@ -621,30 +675,20 @@ void Overlay::Shutdown() {
 bool Overlay::Frame() {
     if (!g_alive || !g_hwnd || !g_rtv) return false;
 
-    // Insert, numpad Add and F1 all toggle the menu. ESP moved to F2.
-    if (key_pressed(VK_INSERT) || key_pressed(VK_ADD) || key_pressed(VK_F1))
-        toggle_menu();
-    if (key_pressed(VK_F2)) {
-        g_feat.esp = !g_feat.esp;
-        toast(g_feat.esp ? "ESP on" : "ESP off");
-    }
+    // F12 always kills the cheat; F1 only works while the game is on screen.
     if (key_pressed(VK_F12)) {
-        Game::DumpEntities("entities.txt");
-        toast("Entity list written to entities.txt");
+        g_requestExit = true;
+        g_alive = false;
+        PostQuitMessage(0);
+        return false;
     }
-    if (key_pressed(VK_F6)) g_feat.teleport_nearest = true;
-    if (key_pressed(VK_F7)) g_feat.tp_to_coords = true;
-    if (key_pressed(VK_F8)) g_feat.teleport_cursor = true;
-    if (key_pressed(VK_F9)) g_feat.tp_safe = true;
+    if (g_overlayActive && key_pressed(VK_F1)) {
+        toggle_menu();
+        if (g_feat.menu_open) set_visible(true);
+    }
 
-    set_click_through(!g_feat.menu_open);
-    if (g_feat.menu_open != g_prevMenu) {
-        g_prevMenu = g_feat.menu_open;
-        if (g_feat.menu_open) {
-            SetForegroundWindow(g_hwnd);
-            SetFocus(g_hwnd);
-        }
-    }
+    set_click_through(!g_feat.menu_open || !g_overlayActive);
+    g_prevMenu = g_feat.menu_open;
 
     u64 tick = now_ms();
     if (tick - g_lastFit > 500) {
@@ -663,14 +707,18 @@ bool Overlay::Frame() {
     ImGui_ImplWin32_NewFrame();
     ImGui::NewFrame();
 
-    Features::Tick(g_width, g_height);
-    Features::DrawESP(g_width, g_height);
-
     static std::vector<Entity> ents;
-    Game::Snapshot(ents);
-    if (g_feat.menu_open) draw_menu(ents);
+    if (g_overlayActive && Access::Pid() && g_game.moduleBase) {
+        Features::Tick(g_width, g_height);
+        Features::DrawESP(g_width, g_height);
+        Game::Snapshot(ents);
+    } else {
+        ents.clear();
+    }
 
-    if (!g_feat.menu_open && g_feat.esp) {
+    if (g_overlayActive && g_feat.menu_open) draw_menu(ents);
+
+    if (g_overlayActive && !g_feat.menu_open && g_feat.esp) {
         ImDrawList* dl = ImGui::GetForegroundDrawList();
         char wm[96];
         snprintf(wm, sizeof wm, "UNICORE  //  %d entities", (int)ents.size());
