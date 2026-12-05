@@ -73,6 +73,30 @@ namespace Drv {
     bool  Elevated();
 }
 
+// ── HoYoKProtect control ──────────────────────────────────────────────────────
+namespace Protect {
+    bool        Disable(std::string* out = nullptr);
+    bool        Restore(std::string* out = nullptr);
+    std::string Status();
+    void        Tick();                 // watchdog: keep the AC down while active
+    bool        Disabled();
+}
+
+// ── terminal ──────────────────────────────────────────────────────────────────
+namespace Console {
+    bool  Start();                // file command channel, no window
+    bool  Open();                 // F2 terminal window
+    void  Shutdown();
+    void  Toggle();
+    bool  IsOpen();
+}
+
+// ── app lifetime ──────────────────────────────────────────────────────────────
+namespace App {
+    void Quit();
+    bool Running();
+}
+
 // ── target access ────────────────────────────────────────────────────────────
 namespace Access {
     bool  Open();
@@ -112,7 +136,8 @@ namespace Off {
     constexpr uptr kLocalAvatarId   = 0x268;   // u32 runtime id
     constexpr uptr kCameraEntity    = 0x118;
     constexpr uptr kEntityList      = 0x18;    // List<BaseEntity>
-    constexpr uptr kEntityDict      = 0x28;    // Dictionary<u32, BaseEntity>
+    constexpr uptr kEntityDict      = 0x130;   // live Dictionary<u32, BaseEntity>
+    constexpr uptr kEntityDictAlt   = 0x28;    // avatar-only dictionary fallback
     constexpr uptr kViewProjection  = 0x270;   // Matrix4x4 (unused in 7.2)
     constexpr uptr kCameraPosEM     = 0x2d4;   // live camera position Vector3
 
@@ -171,6 +196,8 @@ struct GameState {
     uptr  localPlayer = 0;
     Vec3  cameraPos{};
     Vec3  cameraEuler{};
+    Vec3  camForward{};     // camera entity +0x3C8
+    Vec3  camUp{};          // camera entity +0x3D8
     Vec3  safePos{};
     bool  haveSafe = false;
     Mat4  viewProj{};
@@ -192,6 +219,8 @@ namespace Game {
     Vec3  LocalPos();
     bool  SetLocalPos(const Vec3& p);
     bool  TeleportTo(const Vec3& p);
+    bool  MoveEntity(uptr addr, const Vec3& target);  // cached fields + transform nudge
+    void  NudgeStats(u64* ok, u64* fail);
     bool  FindNearest(u32 typeMask, f32 maxDist, Entity& out);
     void  Snapshot(std::vector<Entity>& out);
     void  DumpEntities(const char* path);
@@ -260,6 +289,7 @@ extern FeatureState g_feat;
 namespace Features {
     void Tick(int sw, int sh);
     void DrawESP(int sw, int sh);
+    u64  Ticks();
 }
 
 // ── overlay ──────────────────────────────────────────────────────────────────
@@ -268,6 +298,7 @@ namespace Overlay {
     void Shutdown();
     bool Frame();
     bool Alive();
+    bool Active();
     HWND Window();
 }
 

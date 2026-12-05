@@ -29,9 +29,38 @@ enter the world.
 ## Controls
 
 - `F1` — show / hide the menu (only while the game is on screen)
+- `F2` — open / close the terminal
 - `F12` — exit the cheat completely
 - All other hotkeys are disabled; use the menu buttons instead (teleport,
   dump entities, etc.).
+
+## Terminal — HoYoKProtect control
+
+`F2` opens and closes the terminal. The file command channel is always live.
+Commands:
+
+- `status` — service Start type, loaded state, ImagePath, watchdog state
+- `diag` — local player, id, entity count, type histogram, camera, projection state
+- `protect off` (or `ac off`, `disable`) — disable the HoYoProtect /
+  HoYoKProtect / mhyprot services, unload the loaded driver, kill any user-mode
+  helper, and keep the services disabled while the cheat runs
+- `protect on` (or `ac on`, `restore`) — put the saved Start values back so the
+  next normal game launch loads the driver again
+- `fly on|off`, `speed on|off`, `loot on|off`, `esp on|off`
+- `move x y z` — write the local player position directly
+- `tp x y z` — queue the same move through the feature tick
+- `help`, `clear`, `quit`
+
+Commands can also be written one-per-line to `futaba-commands.txt` next to
+`futaba.exe`; the file is consumed every 250 ms. That path needs no keyboard
+focus, so the game never loses foreground.
+
+Original Start values are saved to `protect-backup.ini` next to `futaba.exe`.
+The watchdog re-checks once a second, so a game-side re-load is caught. Run the
+cheat elevated — `NtUnloadDriver` needs `SeLoadDriverPrivilege`.
+
+To replace a running copy, run `tools/install-terminal.ps1`; it self-elevates,
+stops the old process, installs `run\verify\futaba.exe`, and relaunches.
 
 The **EN / VI** button in the top-left corner of the menu switches the whole UI
 between English and Vietnamese.
@@ -40,15 +69,17 @@ between English and Vietnamese.
 
 The overlay is only shown while `GenshinImpact.exe` exists, is not minimized,
 and its window overlaps the primary monitor. If the game exits, the menu is
-closed and the overlay hides. Clicking the menu never steals focus from the
+closed and the overlay hides. ESP drawing follows that gate; auto-loot and
+movement features run whenever the target process and module are live, even
+while the game is minimized. `diag` prints `overlay=0/1`. Clicking the menu never steals focus from the
 game (`WS_EX_NOACTIVATE`, no `SetForegroundWindow`), so Genshin cannot drop out
 to the desktop when you click a checkbox or button.
 
 ## What is working
 
 - Ring0 reads/writes, module discovery, process restart re-attach.
-- Entity enumeration through `EntityManager+0x28` → `Dictionary<u32, BaseEntity>`
-  (the `List` at `+0x18` is empty in 7.2).
+- Entity enumeration through `EntityManager+0x130` → `Dictionary<u32, BaseEntity>`
+  (the old `+0x28` dictionary only holds avatars and is kept as a fallback).
 - Entity type from `entity+0x490`, world position from `entity+0x4D0` with
   `entity+0x354` as fallback.
 - Camera position from the camera entity at `EntityManager+0x118` (`+0x4D0`).
@@ -71,8 +102,8 @@ to the desktop when you click a checkbox or button.
   `LCSelectPickup.IsInPosition` to extend pickup range. The 7.2 method name is
   obfuscated and this external client cannot call managed methods without a
   remote-call path, so vacuum is the closest safe approximation here.
-- **Fly** moves with WASD relative to camera yaw and Space/Ctrl for up/down,
-  writing cached position fields at `fly_speed`. It can rubber-band.
+- **Fly** moves with WASD relative to camera yaw. Hold Space to climb; release
+  Space to descend at the same rate. Ctrl is no longer used.
   `Noclip` reuses this movement path; it is not a real collision bypass.
 - A proper fly/speed fix needs the `VCHumanoidMove` instance or a verified
   transform world-position write.
@@ -89,8 +120,9 @@ glyph ranges.
 
 ## Known limitations
 
-- Speed / fly / noclip work by writing cached position fields; the game can
-  rubber-band and they should be treated as experimental.
+- Speed / fly / noclip write both cached position fields and the transform's
+  local position with the same delta (bounded to 200 m), so the physics tick
+  no longer resets them outright. `diag` shows `nudge=ok/fail`.
 - Damage multiplier is not wired (the damage pipeline has not been identified).
 - Fullscreen-exclusive mode may hide the layered overlay; borderless/windowed
   works.

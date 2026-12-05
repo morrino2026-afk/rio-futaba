@@ -1,0 +1,4 @@
+C:/Project/unicore/build/CMakeFiles/imgui.dir
+C:/Project/unicore/build/CMakeFiles/unicore.dir
+C:/Project/unicore/build/CMakeFiles/edit_cache.dir
+C:/Project/unicore/build/CMakeFiles/rebuild_cache.dir

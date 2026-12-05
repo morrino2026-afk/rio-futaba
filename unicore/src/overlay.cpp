@@ -554,8 +554,8 @@ namespace {
         }
 
         ImGui::Separator();
-        ImGui::TextDisabled("%s", T("F1 mở/tắt menu   F12 thoát cheat",
-                                    "F1 show/hide menu   F12 exit cheat"));
+        ImGui::TextDisabled("%s", T("F1 menu   F2 terminal   F12 thoát cheat",
+                                    "F1 menu   F2 terminal   F12 exit cheat"));
         ImGui::End();
     }
 }
@@ -686,6 +686,9 @@ bool Overlay::Frame() {
         toggle_menu();
         if (g_feat.menu_open) set_visible(true);
     }
+    // F2 toggles the order terminal. It is global so it still works when the
+    // console has focus and the game window is not foreground.
+    if (key_pressed(VK_F2)) Console::Toggle();
 
     set_click_through(!g_feat.menu_open || !g_overlayActive);
     g_prevMenu = g_feat.menu_open;
@@ -708,8 +711,13 @@ bool Overlay::Frame() {
     ImGui::NewFrame();
 
     static std::vector<Entity> ents;
-    if (g_overlayActive && Access::Pid() && g_game.moduleBase) {
+    // Features must not depend on the overlay being on screen. A minimized
+    // game still has a live world, so loot/movement keep running; only ESP
+    // drawing needs the window.
+    if (Access::Pid() && g_game.moduleBase) {
         Features::Tick(g_width, g_height);
+    }
+    if (g_overlayActive && Access::Pid() && g_game.moduleBase) {
         Features::DrawESP(g_width, g_height);
         Game::Snapshot(ents);
     } else {
@@ -749,4 +757,5 @@ bool Overlay::Frame() {
 }
 
 bool Overlay::Alive() { return g_alive; }
+bool Overlay::Active() { return g_overlayActive; }
 HWND Overlay::Window() { return g_hwnd; }

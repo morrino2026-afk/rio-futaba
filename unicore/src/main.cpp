@@ -44,20 +44,33 @@ namespace Log {
 }
 
 namespace {
-    std::atomic<bool> g_run{ true };
+    std::atomic<bool> g_appRun{ true };
 
     u64 now_ms() {
         using namespace std::chrono;
         return duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count();
     }
+}
 
+namespace App {
+    void Quit() { g_appRun.store(false); }
+    bool Running() { return g_appRun.load(std::memory_order_relaxed); }
+}
+
+namespace {
     void scan_loop() {
         u64 lastProbe = 0;
         u64 lastAttach = 0;
+        u64 lastProtect = 0;
         DWORD lastPid = 0;
 
-        while (g_run.load(std::memory_order_relaxed)) {
+        while (g_appRun.load(std::memory_order_relaxed)) {
             u64 now = now_ms();
+
+            if (now - lastProtect > 1000) {
+                lastProtect = now;
+                Protect::Tick();
+            }
 
             // Re-read the process table occasionally so a game restart does not
             // leave us talking to a stale PID.
@@ -120,15 +133,18 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
         return 1;
     }
 
+    Console::Start();
+
     std::thread scan(scan_loop);
 
-    while (g_run.load(std::memory_order_relaxed) && Overlay::Alive()) {
+    while (App::Running() && Overlay::Alive()) {
         if (!Overlay::Frame()) break;
         Sleep(1);
     }
 
-    g_run = false;
+    App::Quit();
     if (scan.joinable()) scan.join();
+    Console::Shutdown();
 
     Overlay::Shutdown();
     Access::Close();

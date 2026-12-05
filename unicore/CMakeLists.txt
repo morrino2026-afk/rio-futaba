@@ -27,7 +27,9 @@ add_executable(futaba
   src/drv.cpp
   src/game.cpp
   src/features.cpp
-  src/overlay.cpp)
+  src/overlay.cpp
+  src/protect.cpp
+  src/console.cpp)
 target_include_directories(futaba PRIVATE include)
 target_link_libraries(futaba PRIVATE
   imgui d3d11 dxgi d3dcompiler dwmapi psapi winmm ntdll)
@@ -37,8 +39,10 @@ target_compile_options(futaba PRIVATE
 target_link_options(futaba PRIVATE
   -static -static-libgcc -static-libstdc++ -mwindows -municode)
 
+set(FUTABA_OUTPUT_DIR "${CMAKE_SOURCE_DIR}/run" CACHE PATH
+    "Where futaba.exe lands; override to build without replacing a running copy")
 set_target_properties(futaba PROPERTIES
-  RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/run")
+  RUNTIME_OUTPUT_DIRECTORY "${FUTABA_OUTPUT_DIR}")
 
 if(EXISTS "${CMAKE_SOURCE_DIR}/driver/kmem.sys")
   add_custom_command(TARGET futaba POST_BUILD

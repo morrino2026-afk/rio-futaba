@@ -6,6 +6,8 @@ GameState g_game;
 
 namespace {
     std::mutex g_entMutex;
+    std::atomic<u64> g_nudgeOk{ 0 };
+    std::atomic<u64> g_nudgeFail{ 0 };
 
     u64 now_ms() {
         using namespace std::chrono;
@@ -35,6 +37,34 @@ namespace {
             return false;
         if (v.len2() < 0.01f) return false;
         return true;
+    }
+
+    bool read_cached_pos(uptr addr, Vec3& out) {
+        if (Access::ReadVec3(addr + Off::kWorldPosAlt, &out) && plausible_pos(out))
+            return true;
+        return Access::ReadVec3(addr + Off::kWorldPos, &out) && plausible_pos(out);
+    }
+
+    // The cached +0x354/+0x4D0 fields are only shadows: the physics tick
+    // overwrites them from the Unity transform. Nudging the transform's local
+    // position by the same delta keeps the write alive through that tick.
+    // Bounded to 200 m of world delta. The local vector is small (the parent
+    // holds the translation), so a raw delta is safe for teleports too; the
+    // cap only stops a garbage world position from corrupting the hierarchy.
+    bool nudge_transform(uptr addr, const Vec3& delta) {
+        auto fail = []() -> bool { ++g_nudgeFail; return false; };
+        if (!addr || delta.len2() < 1e-8f || delta.len2() > 40000.f) return fail();
+        uptr tr = rd64(addr + Off::kTransform);
+        if (!tr) return fail();
+        Vec3 local{};
+        if (!Game::ReadTransformPos(tr, local) || !local.finite()) return fail();
+        if (fabsf(local.x) > 50000.f || fabsf(local.y) > 50000.f ||
+            fabsf(local.z) > 50000.f) return fail();
+        Vec3 next = local + delta;
+        if (!next.finite() || next.len2() > 2.5e9f) return fail();
+        bool ok = Game::WriteTransformPos(tr, next);
+        if (ok) ++g_nudgeOk; else ++g_nudgeFail;
+        return ok;
     }
 }
 
@@ -89,16 +119,29 @@ uptr Game::ResolveTransform(uptr entity, Vec3* posOut) {
 
 bool Game::SetLocalPos(const Vec3& p) {
     if (!g_game.localPlayer) return false;
-    // Only touch the cached world-position fields. Writing the Unity
-    // transform with an unverified local/world conversion can corrupt the
-    // scene graph and send the camera far away.
+    Vec3 cur{};
+    Vec3 delta{};
+    if (read_cached_pos(g_game.localPlayer, cur)) delta = p - cur;
     bool ok = Access::WriteVec3(g_game.localPlayer + Off::kWorldPos, p);
     ok = Access::WriteVec3(g_game.localPlayer + Off::kWorldPosAlt, p) && ok;
+    if (ok) nudge_transform(g_game.localPlayer, delta);
     return ok;
 }
 
 bool Game::TeleportTo(const Vec3& p) {
     return SetLocalPos(p);
+}
+
+bool Game::MoveEntity(uptr addr, const Vec3& target) {
+    if (!addr) return false;
+    Vec3 cur{};
+    if (!read_cached_pos(addr, cur)) return false;
+    Vec3 delta = target - cur;
+    if (!delta.finite() || delta.len2() > 64.f) return false;
+    bool ok = Access::WriteVec3(addr + Off::kWorldPosAlt, target);
+    ok = Access::WriteVec3(addr + Off::kWorldPos, target) && ok;
+    if (ok) nudge_transform(addr, delta);
+    return ok;
 }
 
 bool Game::FindNearest(u32 typeMask, f32 maxDist, Entity& out) {
@@ -217,33 +260,46 @@ void Game::Refresh(bool force) {
         }
     }
 
-    // Entity map: Dictionary<u32, BaseEntity>. The List at em+0x18 is not the
-    // live entity container in 7.2; entries live in dict+0x30 (stride 0x18).
-    uptr dict = rd64(em + Off::kEntityDict);
-    uptr entries = dict ? rd64(dict + 0x30) : 0;
-    u32 dictCount = entries ? rd32(entries + 0x18) : 0;
-    if (dictCount > 100000) dictCount = 0;
-
-    std::vector<u8> raw;
-    if (dictCount) {
-        raw.resize((size_t)dictCount * 0x18);
-        Access::ReadBuf(entries + 0x20, raw.data(), raw.size());
-    }
-
+    // Entity map: the live world dictionary sits at em+0x130 in 7.2. The old
+    // em+0x28 dictionary only carries the two avatars — reading it made ESP
+    // show nothing but YOU. Keep it as a fallback for earlier builds.
     uptr player = 0;
     std::vector<uptr> addrs;
-    addrs.reserve(dictCount);
-    for (u32 i = 0; i < dictCount; ++i) {
-        const u8* e = raw.data() + (size_t)i * 0x18;
-        i32 hash = *reinterpret_cast<const i32*>(e);
-        if (hash < 0) continue;
-        u32 key = *reinterpret_cast<const u32*>(e + 0x8);
-        uptr val = *reinterpret_cast<const u64*>(e + 0x10);
-        if (!val) continue;
-        addrs.push_back(val);
-        if (key == g_game.localId) player = val;
+    const uptr dictOffsets[] = { Off::kEntityDict, Off::kEntityDictAlt };
+    for (uptr off : dictOffsets) {
+        uptr dict = rd64(em + off);
+        uptr entries = dict ? rd64(dict + 0x30) : 0;
+        u32 dictCount = entries ? rd32(entries + 0x18) : 0;
+        if (dictCount > 100000) dictCount = 0;
+
+        std::vector<u8> raw;
+        if (dictCount) {
+            raw.resize((size_t)dictCount * 0x18);
+            Access::ReadBuf(entries + 0x20, raw.data(), raw.size());
+        }
+
+        std::vector<uptr> got;
+        got.reserve(dictCount);
+        uptr gotPlayer = 0;
+        for (u32 i = 0; i < dictCount; ++i) {
+            const u8* e = raw.data() + (size_t)i * 0x18;
+            i32 hash = *reinterpret_cast<const i32*>(e);
+            if (hash < 0) continue;
+            u32 key = *reinterpret_cast<const u32*>(e + 0x8);
+            uptr val = *reinterpret_cast<const u64*>(e + 0x10);
+            if (!val) continue;
+            got.push_back(val);
+            if (key == g_game.localId) gotPlayer = val;
+        }
+        if (got.size() > addrs.size()) {
+            addrs = std::move(got);
+            player = gotPlayer;
+        }
+        if (addrs.size() >= 4) break;
     }
-    g_game.localPlayer = player;
+    // The live dictionary keys avatars by a different runtime id, so the
+    // em+0x268 key match is not always present. Resolve the local player
+    // below from the avatar nearest the camera and fix isLocal afterwards.
 
     if (addrs.empty()) { g_game.inWorld = true; return; }
 
@@ -299,6 +355,19 @@ void Game::Refresh(bool force) {
         e.dist = (have && lp.len2() > 0) ? p.dist(lp) : 0.f;
         out.push_back(std::move(e));
     }
+
+    if (!player || std::find(addrs.begin(), addrs.end(), player) == addrs.end()) {
+        f32 best = 1e9f;
+        uptr bestAddr = 0;
+        for (const auto& e : out) {
+            if (e.type != ET_Avatar || !e.hasPos) continue;
+            f32 d = e.pos.dist(g_game.cameraPos);
+            if (d < best && d < 200.f) { best = d; bestAddr = e.addr; }
+        }
+        player = bestAddr;
+    }
+    for (auto& e : out) e.isLocal = (e.addr == player);
+    g_game.localPlayer = player;
 
     {
         std::lock_guard<std::mutex> lk(g_entMutex);
@@ -402,4 +471,9 @@ bool Game::W2S(const Vec3& p, Vec2& out, int sw, int sh) {
     out.x = (nx * 0.5f + 0.5f) * (f32)sw;
     out.y = (1.f - (ny * 0.5f + 0.5f)) * (f32)sh;
     return nx > -1.6f && nx < 1.6f && ny > -1.6f && ny < 1.6f;
+}
+
+void Game::NudgeStats(u64* ok, u64* fail) {
+    if (ok) *ok = g_nudgeOk.load();
+    if (fail) *fail = g_nudgeFail.load();
 }

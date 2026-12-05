@@ -190,6 +190,26 @@ build CMakeFiles/futaba.dir/src/overlay.cpp.obj: CXX_COMPILER__futaba_unscanned_
   OBJECT_FILE_DIR = CMakeFiles\futaba.dir\src
   TARGET_SUPPORT_DIR = CMakeFiles\futaba.dir
 
+build CMakeFiles/futaba.dir/src/protect.cpp.obj: CXX_COMPILER__futaba_unscanned_Release C$:/Project/unicore/src/protect.cpp || cmake_object_order_depends_target_futaba
+  CONFIG = Release
+  DEFINES = -DNOMINMAX -DUNICODE -D_UNICODE
+  DEP_FILE = CMakeFiles\futaba.dir\src\protect.cpp.obj.d
+  FLAGS = -O3 -DNDEBUG -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers -Wno-unused-parameter
+  INCLUDES = -IC:/Project/unicore/include -IC:/Project/unicore/third_party/imgui -IC:/Project/unicore/third_party/imgui/backends
+  OBJECT_DIR = CMakeFiles\futaba.dir
+  OBJECT_FILE_DIR = CMakeFiles\futaba.dir\src
+  TARGET_SUPPORT_DIR = CMakeFiles\futaba.dir
+
+build CMakeFiles/futaba.dir/src/console.cpp.obj: CXX_COMPILER__futaba_unscanned_Release C$:/Project/unicore/src/console.cpp || cmake_object_order_depends_target_futaba
+  CONFIG = Release
+  DEFINES = -DNOMINMAX -DUNICODE -D_UNICODE
+  DEP_FILE = CMakeFiles\futaba.dir\src\console.cpp.obj.d
+  FLAGS = -O3 -DNDEBUG -std=c++17 -O2 -Wall -Wextra -Wno-missing-field-initializers -Wno-unused-parameter
+  INCLUDES = -IC:/Project/unicore/include -IC:/Project/unicore/third_party/imgui -IC:/Project/unicore/third_party/imgui/backends
+  OBJECT_DIR = CMakeFiles\futaba.dir
+  OBJECT_FILE_DIR = CMakeFiles\futaba.dir\src
+  TARGET_SUPPORT_DIR = CMakeFiles\futaba.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target futaba
@@ -198,7 +218,7 @@ build CMakeFiles/futaba.dir/src/overlay.cpp.obj: CXX_COMPILER__futaba_unscanned_
 #############################################
 # Link the executable C:\Project\unicore\run\futaba.exe
 
-build C$:/Project/unicore/run/futaba.exe: CXX_EXECUTABLE_LINKER__futaba_Release CMakeFiles/futaba.dir/src/main.cpp.obj CMakeFiles/futaba.dir/src/access.cpp.obj CMakeFiles/futaba.dir/src/drv.cpp.obj CMakeFiles/futaba.dir/src/game.cpp.obj CMakeFiles/futaba.dir/src/features.cpp.obj CMakeFiles/futaba.dir/src/overlay.cpp.obj | libimgui.a || libimgui.a
+build C$:/Project/unicore/run/futaba.exe: CXX_EXECUTABLE_LINKER__futaba_Release CMakeFiles/futaba.dir/src/main.cpp.obj CMakeFiles/futaba.dir/src/access.cpp.obj CMakeFiles/futaba.dir/src/drv.cpp.obj CMakeFiles/futaba.dir/src/game.cpp.obj CMakeFiles/futaba.dir/src/features.cpp.obj CMakeFiles/futaba.dir/src/overlay.cpp.obj CMakeFiles/futaba.dir/src/protect.cpp.obj CMakeFiles/futaba.dir/src/console.cpp.obj | libimgui.a || libimgui.a
   CONFIG = Release
   FLAGS = -O3 -DNDEBUG
   LINK_FLAGS = -static -static-libgcc -static-libstdc++ -mwindows -municode

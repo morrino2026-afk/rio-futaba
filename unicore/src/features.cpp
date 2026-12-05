@@ -101,6 +101,7 @@ namespace {
     bool g_haveLast = false;
     u64  g_lastTick = 0;
     u64  g_lastLoot = 0;
+    u64  g_ticks = 0;
 
     u64 now_ms() {
         using namespace std::chrono;
@@ -137,8 +138,9 @@ namespace {
         if (Pressed('S')) mv = mv - fwd;
         if (Pressed('D')) mv = mv + right;
         if (Pressed('A')) mv = mv - right;
+        // SPACE is the climb key only. Releasing it holds altitude; WASD
+        // steers in the camera plane. No automatic descent.
         if (Pressed(VK_SPACE)) mv.y += 1.f;
-        if (Pressed(VK_CONTROL)) mv.y -= 1.f;
         if (mv.len2() > 0) {
             if (mv.len2() > 1.f) { f32 l = mv.len(); mv = mv * (1.f / l); }
             Vec3 target = cur + mv * (g_feat.fly_speed * dt);
@@ -148,18 +150,16 @@ namespace {
 }
 
 void Features::Tick(int sw, int sh) {
+    ++g_ticks;
     u64 now = now_ms();
     f32 dt = g_lastTick ? (f32)(now - g_lastTick) / 1000.f : 0.016f;
     if (dt > 0.12f) dt = 0.12f;
     g_lastTick = now;
 
-    // Never drive movement while the menu has focus; reset the speed baseline
-    // so closing the menu cannot apply one giant movement delta.
-    if (g_feat.menu_open) {
-        g_lastPos = Game::LocalPos();
-        g_haveLast = true;
-        return;
-    }
+    // The menu used to short-circuit this whole tick, which made toggles
+    // clicked inside it appear dead. Features run with the menu open; the
+    // speed baseline is still carried across frames, so closing it cannot
+    // apply one giant movement delta.
 
     if (!g_game.inWorld || !g_game.localPlayer) return;
     Vec3 cur = Game::LocalPos();
@@ -232,9 +232,8 @@ void Features::Tick(int sw, int sh) {
                     default: break;
                 }
                 if (!want || e.dist > g_feat.loot_radius) continue;
-                Access::WriteVec3(e.addr + Off::kWorldPosAlt, target);
-                Access::WriteVec3(e.addr + Off::kWorldPos, target);
-                if (++moved >= 12) break;
+                if (Game::MoveEntity(e.addr, target)) ++moved;
+                if (moved >= 12) break;
             }
         }
     }
@@ -300,3 +299,5 @@ void Features::DrawESP(int sw, int sh) {
         dl->AddCircleFilled(ImVec2(feet.x, feet.y), 2.5f, col);
     }
 }
+
+u64 Features::Ticks() { return g_ticks; }

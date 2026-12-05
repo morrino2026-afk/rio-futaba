@@ -1,0 +1,11 @@
+[12:47:35.730] [INFO] futaba start
+[12:47:35.730] [INFO] driver online
+[12:47:36.037] [INFO] overlay: ready
+[12:47:36.076] [INFO] access: pid 0 -> 40452
+[12:47:36.076] [INFO] scan: target pid=40452
+[12:47:36.203] [INFO] attach: pid=40452 base=0x7FF67C480000 size=0x1B690000
+[12:47:36.204] [INFO] safe position captured: (2555.58, 212.28, -1328.10)
+[12:47:37.874] [INFO] terminal: inWorld=1 player=0x7002B69B700 localId=134217764 statics=0x1A744F70090 em=0x7001BAA1800 entities=50 withPos=50 cam=(2557.2 213.8 -1328.0) euler=(0.0 0.0 0.0) matrixValid=0 matrixLayout=0 colMajor=1 overlay=0 ticks=108
+playerPos=(2555.6 212.3 -1328.1)
+nudge=0/0
+types: 1=2 2=4 15=3 18=1 19=20 22=13 26=6 34=1
