@@ -1,0 +1,7 @@
+[10:43:14.534] [INFO] futaba start
+[10:43:14.534] [INFO] driver online
+[10:43:14.850] [INFO] overlay: ready
+[10:43:14.885] [INFO] access: pid 0 -> 9992
+[10:43:14.885] [INFO] scan: target pid=9992
+[10:43:15.004] [INFO] attach: pid=9992 base=0x7FF67D3F0000 size=0x1B690000
+[10:43:15.004] [INFO] safe position captured: (2537.38, 214.64, -1288.83)

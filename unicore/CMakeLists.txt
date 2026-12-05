@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(unicore LANGUAGES CXX)
+project(futaba LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -21,30 +21,30 @@ target_include_directories(imgui PUBLIC
   third_party/imgui/backends)
 target_link_libraries(imgui PUBLIC d3d11 dxgi d3dcompiler dwmapi)
 
-add_executable(unicore
+add_executable(futaba
   src/main.cpp
   src/access.cpp
   src/drv.cpp
   src/game.cpp
   src/features.cpp
   src/overlay.cpp)
-target_include_directories(unicore PRIVATE include)
-target_link_libraries(unicore PRIVATE
+target_include_directories(futaba PRIVATE include)
+target_link_libraries(futaba PRIVATE
   imgui d3d11 dxgi d3dcompiler dwmapi psapi winmm ntdll)
-target_compile_definitions(unicore PRIVATE UNICODE _UNICODE NOMINMAX)
-target_compile_options(unicore PRIVATE
+target_compile_definitions(futaba PRIVATE UNICODE _UNICODE NOMINMAX)
+target_compile_options(futaba PRIVATE
   -O2 -Wall -Wextra -Wno-missing-field-initializers -Wno-unused-parameter)
-target_link_options(unicore PRIVATE
+target_link_options(futaba PRIVATE
   -static -static-libgcc -static-libstdc++ -mwindows -municode)
 
-set_target_properties(unicore PROPERTIES
+set_target_properties(futaba PROPERTIES
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/run")
 
 if(EXISTS "${CMAKE_SOURCE_DIR}/driver/kmem.sys")
-  add_custom_command(TARGET unicore POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:unicore>/driver"
+  add_custom_command(TARGET futaba POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:futaba>/driver"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${CMAKE_SOURCE_DIR}/driver/kmem.sys"
-            "$<TARGET_FILE_DIR:unicore>/driver/kmem.sys"
+            "$<TARGET_FILE_DIR:futaba>/driver/kmem.sys"
     COMMENT "Copying signed kernel driver")
 endif()

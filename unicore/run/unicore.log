@@ -5,3 +5,6 @@
 [10:23:12.627] [INFO] scan: target pid=9992
 [10:23:12.732] [INFO] attach: pid=9992 base=0x7FF67D3F0000 size=0x1B690000
 [10:23:12.732] [INFO] safe position captured: (2470.54, 206.99, -1227.97)
+[10:23:39.713] [INFO] overlay: game window 0x407E6
+[10:28:25.450] [INFO] overlay: shutdown
+[10:28:25.450] [INFO] unicore exit

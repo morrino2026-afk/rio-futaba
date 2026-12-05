@@ -306,7 +306,7 @@ namespace {
         ImGui::SetNextWindowSize(ImVec2(660, 640), ImGuiCond_FirstUseEver);
         ImGui::SetNextWindowPos(ImVec2(70, 70), ImGuiCond_FirstUseEver);
         ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.055f, 0.065f, 0.080f, 0.98f));
-        ImGui::Begin("UNICORE  |  Genshin Impact 7.2", &g_feat.menu_open,
+        ImGui::Begin("FUTABA  |  Genshin Impact 7.2", &g_feat.menu_open,
                      ImGuiWindowFlags_NoCollapse);
         ImGui::PopStyleColor();
 
@@ -319,7 +319,7 @@ namespace {
 
         // header
         ImGui::PushStyleColor(ImGuiCol_Text, kAccent);
-        ImGui::Text("UNICORE");
+        ImGui::Text("FUTABA");
         ImGui::PopStyleColor();
         ImGui::SameLine();
         ImGui::TextDisabled("%s", T("ngoài / external // ring0 // 7.2", "external // ring0 // 7.2"));
@@ -568,7 +568,7 @@ bool Overlay::Init(HINSTANCE inst) {
     wc.lpfnWndProc = wnd_proc;
     wc.hInstance = inst;
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
-    wc.lpszClassName = L"unicore_overlay";
+    wc.lpszClassName = L"futaba_overlay";
     if (!RegisterClassExW(&wc)) {
         Log::err("overlay: RegisterClassEx failed %lu", GetLastError());
         return false;
@@ -578,7 +578,7 @@ bool Overlay::Init(HINSTANCE inst) {
     int sh = GetSystemMetrics(SM_CYSCREEN);
     g_hwnd = CreateWindowExW(
         WS_EX_TOPMOST | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
-        wc.lpszClassName, L"UNICORE",
+        wc.lpszClassName, L"FUTABA",
         WS_POPUP, 0, 0, sw, sh,
         nullptr, nullptr, inst, nullptr);
     if (!g_hwnd) {
@@ -721,7 +721,7 @@ bool Overlay::Frame() {
     if (g_overlayActive && !g_feat.menu_open && g_feat.esp) {
         ImDrawList* dl = ImGui::GetForegroundDrawList();
         char wm[96];
-        snprintf(wm, sizeof wm, "UNICORE  //  %d entities", (int)ents.size());
+        snprintf(wm, sizeof wm, "FUTABA  //  %d entities", (int)ents.size());
         dl->AddText(ImVec2(14.f, 10.f), IM_COL32(90, 195, 255, 210), wm);
     }
 

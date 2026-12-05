@@ -1,4 +1,4 @@
-# UNICORE-style Genshin 7.2 client
+# FUTABA-style Genshin 7.2 client
 
 External ring0 client under `C:\Project\unicore`. It reads the game through
 `kmem.sys` (`GxKmd2`) because HoYoKProtect strips normal user-mode handles.
@@ -11,15 +11,15 @@ cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
-Output: `C:\Project\unicore\run\unicore.exe` with the signed driver copied to
+Output: `C:\Project\unicore\run\futaba.exe` with the signed driver copied to
 `run\driver\kmem.sys`.
 
 ## Run
 
-Launch elevated; `launch-unicore.ps1` does this and also reloads `unicore.log`:
+Launch elevated; `launch-futaba.ps1` does this and also reloads `futaba.log`:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Project\unicore\tools\launch-unicore.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Project\unicore\tools\launch-futaba.ps1
 ```
 
 The client will load `kmem.sys` itself if it is not already running, find the
@@ -60,13 +60,13 @@ to the desktop when you click a checkbox or button.
 ## Auto loot and fly status
 
 - **Auto loot** was changed from "teleport the player to the item" to a
-  **vacuum** approach, matching Akebi/UNICORE's `VacuumLoot`: selected loot
+  **vacuum** approach, matching Akebi/FUTABA's `VacuumLoot`: selected loot
   entities near the player have their world-position fields rewritten to a
   point ~1.4 m in front of the player. The player no longer moves, so the
   physics tick does not rubber-band. Let Genshin's normal proximity pickup do
   the collection. Selectable loot types: drops, flowers/gather, oculi, animals
   and chests.
-- The strongest implementation (used by Akebi/UNICORE) calls the game method
+- The strongest implementation (used by Akebi/FUTABA) calls the game method
   `ItemModule.PickItem(runtimeId)` directly, or hooks
   `LCSelectPickup.IsInPosition` to extend pickup range. The 7.2 method name is
   obfuscated and this external client cannot call managed methods without a
@@ -81,7 +81,7 @@ to the desktop when you click a checkbox or button.
 
 The Visuals tab has individual ESP toggles for Monster, Chest, Oculus,
 Flower/Gather, Drop, Gadget, NPC, Animal, Statue, Viewpoint, Tree, Quest gadget
-and Other. This matches the kind of per-type loot list used by UNICORE-style
+and Other. This matches the kind of per-type loot list used by FUTABA-style
 menus.
 
 The menu is bilingual (English / Vietnamese) and loads Segoe UI with Vietnamese

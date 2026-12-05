@@ -11,7 +11,7 @@ public class MenuKey {
   [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
 }
 '@
-$target = (Get-Process -Name unicore | Select-Object -First 1).Id
+$target = (Get-Process -Name futaba | Select-Object -First 1).Id
 $hwnd = [IntPtr]::Zero
 $cb = [MenuKey+EnumProc]{
   param($h, $l)
@@ -20,7 +20,7 @@ $cb = [MenuKey+EnumProc]{
   if ($p -eq $target) {
     $c = New-Object System.Text.StringBuilder 256
     [MenuKey]::GetClassName($h, $c, 256) | Out-Null
-    if ($c.ToString() -eq 'unicore_overlay') { $script:hwnd = $h; return $false }
+    if ($c.ToString() -eq 'futaba_overlay') { $script:hwnd = $h; return $false }
   }
   return $true
 }

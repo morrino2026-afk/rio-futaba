@@ -10,7 +10,7 @@ namespace Log {
         std::wstring dir = ExeDir();
         std::string s(dir.begin(), dir.end());
         s += "\\";
-        s += name ? name : "unicore.log";
+        s += name ? name : "futaba.log";
         return s;
     }
 
@@ -101,8 +101,8 @@ namespace {
 
 int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
     SetProcessDPIAware();
-    Log::init("unicore.log");
-    Log::info("unicore start");
+    Log::init("futaba.log");
+    Log::info("futaba start");
 
     std::wstring dir = ExeDir();
     SetCurrentDirectoryW(dir.c_str());
@@ -116,7 +116,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
     if (!Overlay::Init(inst)) {
         MessageBoxW(nullptr, L"Could not create the overlay window.\n"
                              L"See unicore.log for details.",
-                    L"UNICORE", MB_ICONERROR | MB_OK);
+                    L"FUTABA", MB_ICONERROR | MB_OK);
         return 1;
     }
 
@@ -133,6 +133,6 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
     Overlay::Shutdown();
     Access::Close();
     Drv::Close();
-    Log::info("unicore exit");
+    Log::info("futaba exit");
     return 0;
 }
