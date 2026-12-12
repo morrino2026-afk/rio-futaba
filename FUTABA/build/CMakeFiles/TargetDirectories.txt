@@ -1,0 +1,4 @@
+C:/Project/FUTABA/build/CMakeFiles/imgui.dir
+C:/Project/FUTABA/build/CMakeFiles/futaba.dir
+C:/Project/FUTABA/build/CMakeFiles/edit_cache.dir
+C:/Project/FUTABA/build/CMakeFiles/rebuild_cache.dir

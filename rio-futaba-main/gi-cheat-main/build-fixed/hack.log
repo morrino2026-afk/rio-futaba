@@ -1,9 +1,0 @@
-[INFO] hack start
-[INFO] drv: kmem.sys online
-[INFO] drv: kmem.sys online, ring0 reads enabled
-[WARN] access: pid 15400 via kmem.sys — GameAssembly.dll not mapped yet
-[INFO] access: backend=ring0/kmem.sys
-[INFO] target pid=15400 base=0x0 size=0
-[INFO] il2cpp: no module base — scanning committed memory
-[ERR ] il2cpp: magic not found in 45730 MB
-[INFO] clean exit

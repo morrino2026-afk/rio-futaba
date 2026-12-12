@@ -1,0 +1,18 @@
+# ninja log v7
+171	13074	8187851825101885	CMakeFiles/futaba.dir/src/access.cpp.obj	5861e50469ac4429
+130	13646	8187851824682119	CMakeFiles/imgui.dir/third_party/imgui/backends/imgui_impl_win32.cpp.obj	f2ac2786d4a5f966
+146	13819	8187851824847637	CMakeFiles/futaba.dir/src/main.cpp.obj	9b6ac1a07a0d0db7
+188	15540	8187851825262541	CMakeFiles/futaba.dir/src/drv.cpp.obj	33669909e1db8e5b
+113	16455	8187851824511240	CMakeFiles/imgui.dir/third_party/imgui/backends/imgui_impl_dx11.cpp.obj	d691f8d88cb78d24
+284	20411	8187851826216447	CMakeFiles/futaba.dir/src/protect.cpp.obj	12abcc6dc3945945
+265	22469	8187851826035777	CMakeFiles/futaba.dir/src/overlay.cpp.obj	e41ac533ae0e162b
+247	22815	8187851825860036	CMakeFiles/futaba.dir/src/features.cpp.obj	5be6f3e21f7eac3e
+299	23221	8187851826381965	CMakeFiles/futaba.dir/src/console.cpp.obj	d966d916e8f65d32
+213	24088	8187851825513375	CMakeFiles/futaba.dir/src/game.cpp.obj	f0a50b447af45f89
+78	24973	8187851824179717	CMakeFiles/imgui.dir/third_party/imgui/imgui_tables.cpp.obj	219c0a0da34b8eb2
+13105	25177	8187851954444749	CMakeFiles/futaba.dir/src/remote.cpp.obj	7dd0a5780475fc17
+61	32318	8187851824001981	CMakeFiles/imgui.dir/third_party/imgui/imgui_draw.cpp.obj	f01b420e262efdcd
+97	39049	8187851824355818	CMakeFiles/imgui.dir/third_party/imgui/imgui_widgets.cpp.obj	8b0230f5c7e3f6fc
+43	50201	8187851823826607	CMakeFiles/imgui.dir/third_party/imgui/imgui.cpp.obj	d2f23194f8636d9a
+50202	50545	8187852325401547	libimgui.a	b4acb654a9da1418
+50545	51916	8187852328838504	C:/Project/FUTABA/run/futaba.exe	308b8857248ee2bc

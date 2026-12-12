@@ -1,4 +1,0 @@
-pid=15400 path=C:\Program Files\HoYoPlay\games\Genshin Impact game\GenshinImpact.exe
-cmd="C:\Program Files\HoYoPlay\games\Genshin Impact game\GenshinImpact.exe" 
-title=[Genshin Impact]
---- files with MoleMole ---

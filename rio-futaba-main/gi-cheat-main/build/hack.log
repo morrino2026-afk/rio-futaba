@@ -1,5 +1,0 @@
-[INFO] hack start
-[INFO] ring0 disabled by choice — user/bridge reads only
-[WARN] access: kmem.sys unavailable, falling back to OpenProcess
-[WARN] access: OpenProcess(28124) denied (5)
-[ERR ] cannot attach target

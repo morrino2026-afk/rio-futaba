@@ -1,2 +1,0 @@
-unload 0x0
-device closed
