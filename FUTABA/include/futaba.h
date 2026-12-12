@@ -6,6 +6,7 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#include <unordered_map>
 #include <tlhelp32.h>
 #include <cstdint>
 #include <cstdio>
@@ -209,7 +210,13 @@ struct GameState {
     bool  colMajor = true;
     bool  inWorld = false;
     std::vector<Entity> entities;
-    u64   lastRefreshMs = 0;
+    u64     lastRefreshMs = 0;
+        
+    struct CachedEntity {
+        Entity ent;
+        u64 lastSeenMs = 0;
+    };
+    std::unordered_map<uptr, CachedEntity> entityCache;
 };
 extern GameState g_game;
 
