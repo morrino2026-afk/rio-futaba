@@ -137,12 +137,18 @@ namespace {
 Vec3 Game::LocalPos() {
     if (!g_game.localPlayer) return {};
     Vec3 p{};
-    // +0x4D0 tracks the authoritative position; +0x354 is a cached copy that
-    // can lag after a teleport.
+    
+    // 1. Đọc vị trí từ chính Entity của Player
     if (Access::ReadVec3(g_game.localPlayer + Off::kWorldPosAlt, &p) && plausible_pos(p))
         return p;
     if (Access::ReadVec3(g_game.localPlayer + Off::kWorldPos, &p) && plausible_pos(p))
         return p;
+        
+    // 2. Nếu Entity lỗi, fallback đọc thẳng từ Camera (vì camera luôn bám theo player)
+    if (plausible_pos(g_game.cameraPos)) {
+        return g_game.cameraPos;
+    }
+    
     return {};
 }
 
