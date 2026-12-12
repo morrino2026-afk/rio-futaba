@@ -639,10 +639,30 @@ void Game::Refresh(bool force) {
     for (auto& e : out) e.isLocal = (e.addr == player);
     g_game.localPlayer = player;
 
+        // ===== BẮT ĐẦU FIX CACHE =====
     {
         std::lock_guard<std::mutex> lk(g_entMutex);
-        g_game.entities.swap(out);
+        u64 now_ms_val = now_ms();
+
+        for (auto& e : out) {
+            g_game.entityCache[e.addr] = {e, now_ms_val};
+        }
+
+        for (auto it = g_game.entityCache.begin(); it != g_game.entityCache.end(); ) {
+            if (now_ms_val - it->second.lastSeenMs > 3000) {
+                it = g_game.entityCache.erase(it);
+            } else {
+                ++it;
+            }
+        }
+
+        g_game.entities.clear();
+        for (auto& pair : g_game.entityCache) {
+            g_game.entities.push_back(pair.second.ent);
+        }
     }
+    // ===== KẾT THÚC FIX CACHE =====
+    
     g_game.inWorld = true;
 }
 
@@ -714,7 +734,7 @@ bool Game::W2S(const Vec3& p, Vec2& out, int sw, int sh) {
         // An entity only 0.1-0.5 m in front of the camera divides by almost
         // zero and lands in the sky. Require a real depth, not just +Z.
         f32 z = dot(rel, fwd);
-        if (z <= 1.0f) return false;
+        if (z <= 0.1f) return false;
         f32 aspect = sh ? (f32)sw / (f32)sh : 1.7778f;
         f32 tanY = tanf(g_game.fovY * 3.14159265f / 360.f);
         if (!(tanY > 0.f) || !std::isfinite(tanY)) return false;
@@ -743,14 +763,13 @@ bool Game::W2S(const Vec3& p, Vec2& out, int sw, int sh) {
         cy = m.m[4]*p.x + m.m[5]*p.y + m.m[6]*p.z  + m.m[7];
         cw = m.m[12]*p.x + m.m[13]*p.y + m.m[14]*p.z + m.m[15];
     }
-    if (cw <= 0.0001f || !std::isfinite(cw)) return false;
+    if (cw <= 0.1f || !std::isfinite(cw)) return false;
     f32 nx = cx / cw, ny = cy / cw;
     if (!std::isfinite(nx) || !std::isfinite(ny)) return false;
     out.x = (nx * 0.5f + 0.5f) * (f32)sw;
     out.y = (1.f - (ny * 0.5f + 0.5f)) * (f32)sh;
-    return nx > -1.05f && nx < 1.05f && ny > -1.05f && ny < 1.05f;
+    return true;
 }
-
 void Game::NudgeStats(u64* ok, u64* fail) {
     if (ok) *ok = g_nudgeOk.load();
     if (fail) *fail = g_nudgeFail.load();
